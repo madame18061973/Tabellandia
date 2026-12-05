@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#2E7D5B" />
+<title>Tabellandia – Il Bosco Magico</title>
+<style>
+/* VOICE: affettuosa, da libro illustrato per bambini di 8-9 anni
+   IDEA: un bosco magico con villaggio di casette fungo, sentieri e cristalli
+   PICTURE: scena del villaggio + mappa illustrata dei 10 territori
+   COLOUR and TYPE: verde bosco, cielo, rosso fungo, giallo caldo; Verdana ad alta leggibilità
+   LAYOUT: una colonna centrale, tessere grandi, un esercizio alla volta */
+:root{
+  color-scheme:light;
+  --bg-cream:#FBF9F3;--bg-card:#FFFFFF;--bg-soft:#F1EFE6;
+  --forest:#2E7D5B;--forest-light:#48A878;--forest-dark:#1E593F;
+  --sky:#5BB5E8;--sky-dark:#2B7CB8;--blue:#3B82F6;--blue-dark:#1D4ED8;
+  --red:#E05252;--red-dark:#B83737;--yellow:#F6C945;--yellow-dark:#D49E1A;
+  --lilac:#A78BFA;--lilac-dark:#7C5CE0;--pink:#F4A6C8;--pink-dark:#D4749E;
+  --turq:#3BB3A9;--turq-dark:#26877F;
+  --text-main:#22303A;--text-muted:#526675;--border-soft:#E2DEC9;
+  --shadow-sm:0 3px 10px rgba(34,48,58,.08);--shadow-md:0 8px 22px rgba(34,48,58,.12);
+  --radius-sm:14px;--radius-md:20px;--radius-lg:28px;
+  --font-main:"Verdana","Trebuchet MS",system-ui,-apple-system,sans-serif;
+  --font-scale:1;--letter-spacing:.01em;--line-height:1.55;
+}
+body.high-readability{--font-main:"Verdana","Arial",sans-serif;--letter-spacing:.06em;--line-height:1.75}
+body.text-lg{--font-scale:1.15}body.text-xl{--font-scale:1.3}
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition:none!important}
+body.low-stim,body.exercise-active{--bg-cream:#F8F8F5;--bg-soft:#EFEFE9;--shadow-sm:0 1px 4px rgba(0,0,0,.06);--shadow-md:0 2px 8px rgba(0,0,0,.08)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+body{margin:0;background-color:var(--bg-cream);
+  background-image:radial-gradient(circle at 12% 8%,rgba(91,181,232,.10) 0%,transparent 28%),radial-gradient(circle at 88% 12%,rgba(46,125,91,.10) 0%,transparent 30%),radial-gradient(circle at 85% 88%,rgba(244,166,200,.10) 0%,transparent 28%);
+  color:var(--text-main);font-family:var(--font-main);font-size:calc(16px*var(--font-scale));letter-spacing:var(--letter-spacing);line-height:var(--line-height);min-height:100vh;overflow-x:clip}
+body.low-stim,body.exercise-active{background-image:none}
+@keyframes gentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes softGlow{0%,100%{opacity:.78}50%{opacity:1}}
+@keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.glow-soft{animation:softGlow 3s ease-in-out infinite}
+body.low-stim .glow-soft,body.exercise-active .glow-soft{animation:none!important}
+#app{max-width:1000px;margin:0 auto;padding:14px 16px 84px}
+.hidden{display:none!important}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg-card);border:2.5px solid var(--border-soft);border-radius:var(--radius-lg);padding:10px 14px;margin-bottom:16px;box-shadow:var(--shadow-sm);flex-wrap:wrap}
+.profile-pill{display:flex;align-items:center;gap:10px;cursor:pointer;background:none;padding:0;text-align:left}
+.avatar-mini{width:50px;height:50px;border-radius:50%;background:#E8F5EC;display:flex;align-items:center;justify-content:center;border:2.5px solid var(--forest);overflow:hidden;flex-shrink:0}
+.stats-pills{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.stat-badge{display:inline-flex;align-items:center;gap:4px;background:var(--bg-soft);padding:6px 11px;border-radius:999px;font-weight:700;font-size:.88em;border:1.5px solid var(--border-soft);white-space:nowrap}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;color:var(--text-main);transition:transform .14s ease,box-shadow .14s ease,background-color .14s ease}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--blue-dark);outline-offset:2px}
+button:disabled{cursor:default}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:800;background:var(--bg-card);border:2.5px solid var(--border-soft);box-shadow:var(--shadow-sm);min-height:48px}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-forest{background:var(--forest);color:#fff;border-color:var(--forest-dark)}
+.btn-blue{background:var(--blue);color:#fff;border-color:var(--blue-dark)}
+.btn-sky{background:var(--sky);color:#fff;border-color:var(--sky-dark)}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red-dark)}
+.btn-lilac{background:var(--lilac);color:#fff;border-color:var(--lilac-dark)}
+.btn-yellow{background:var(--yellow);color:var(--text-main);border-color:var(--yellow-dark)}
+.btn-pink{background:var(--pink);color:var(--text-main);border-color:var(--pink-dark)}
+.btn-turq{background:var(--turq);color:#fff;border-color:var(--turq-dark)}
+.btn-sm{padding:8px 13px;min-height:44px;font-size:.88em}
+.card{background:var(--bg-card);border:2.5px solid var(--border-soft);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-sm);margin-bottom:16px}
+.card-soft{background:var(--bg-soft);border:2px solid var(--border-soft);border-radius:var(--radius-md);padding:14px}
+.hero-banner{background:linear-gradient(155deg,#E3F5EC 0%,#E1F2FD 52%,#FCECF4 100%);border:3px solid var(--forest-light);border-radius:var(--radius-lg);padding:18px 16px 20px;text-align:center;margin-bottom:16px;box-shadow:var(--shadow-md);position:relative;overflow:hidden}
+body.low-stim .hero-banner{background:var(--bg-card);border-color:var(--border-soft)}
+.hero-title{margin:4px 0 6px;font-size:1.75em;color:var(--forest-dark);line-height:1.2;text-wrap:balance}
+.hero-sub{margin:0 auto 10px;color:var(--blue-dark);font-weight:700;max-width:680px}
+.author-badge{display:inline-block;background:#FFFDF6;border:2px solid var(--yellow-dark);padding:7px 16px;border-radius:999px;font-weight:800;font-size:.92em;margin:4px 0 8px;box-shadow:var(--shadow-sm)}
+.affection-line{font-style:italic;color:var(--red-dark);font-weight:700;font-size:.92em;margin:4px 0 12px}
+.hero-scene-wrap{max-width:720px;margin:8px auto 12px;border-radius:var(--radius-md);overflow:hidden;border:2px solid rgba(46,125,91,.25);background:#E9F7F0}
+.section-head{display:flex;align-items:center;gap:12px;margin:26px 0 12px;scroll-margin-top:16px}
+.section-head .sh-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6em;flex-shrink:0;border:3px solid #fff;box-shadow:var(--shadow-sm)}
+.section-head h2{margin:0;font-size:1.3em;color:var(--forest-dark);line-height:1.2}
+.section-head p{margin:2px 0 0;color:var(--text-muted);font-size:.9em}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:8px}
+@media (min-width:680px){.home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.home-grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:680px){.home-grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.home-tile{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 12px;border-radius:var(--radius-lg);border:3px solid var(--border-soft);background:var(--bg-card);box-shadow:var(--shadow-sm);gap:8px;min-height:150px;justify-content:center;position:relative}
+.home-tile:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.home-tile .tile-icon{font-size:2.3em;line-height:1}
+.home-tile .tile-title{font-weight:800;font-size:1.03em}
+.home-tile .tile-desc{font-size:.82em;color:var(--text-muted)}
+.done-tag{position:absolute;top:9px;left:9px;background:var(--forest);color:#fff;border-radius:999px;padding:2px 9px;font-size:.72em;font-weight:800}
+.tile-illus{width:76px;height:76px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);border:2px solid rgba(34,48,58,.10);flex-shrink:0;font-size:2.2em}
+.crystal-tag{position:absolute;top:10px;right:10px}
+.letter-wrap{margin-bottom:8px}
+.parchment-box{background:linear-gradient(180deg,#FFFDF6 0%,#FBF2DA 100%);border:4px double #C89B3C;border-radius:var(--radius-lg);padding:22px 20px;box-shadow:inset 0 0 24px rgba(200,155,60,.16)}
+.parchment-text p{margin:0 0 11px;line-height:1.65;color:#2B261D}
+.letter-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media (min-width:760px){.letter-cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.daily-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FFF9E4;border:2.5px solid var(--yellow);border-radius:var(--radius-md);padding:12px 16px;margin:16px 0;flex-wrap:wrap}
+.illustrated-map-box{background:#E4F5EA;border:3px solid var(--forest);border-radius:var(--radius-lg);padding:10px;margin-bottom:18px;box-shadow:var(--shadow-md);overflow-x:auto}
+.map-node{cursor:pointer}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.territory-card{background:var(--bg-card);border-radius:var(--radius-lg);border:3px solid var(--border-soft);padding:15px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow-sm);position:relative}
+.territory-card.recommended{box-shadow:0 0 0 3.5px var(--yellow),var(--shadow-md)}
+.territory-header{display:flex;align-items:center;gap:12px}
+.territory-num{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15em;color:#fff;flex-shrink:0}
+.exercise-shell{background:var(--bg-card);border:2.5px solid var(--border-soft);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-sm)}
+.exercise-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.progress-wrap{flex:1;min-width:120px;background:var(--bg-soft);height:16px;border-radius:999px;overflow:hidden;border:1.5px solid var(--border-soft)}
+.progress-fill{height:100%;background:var(--forest-light);width:0%;transition:width .3s ease}
+.question-box{text-align:center;padding:20px 10px;background:#FAFAF6;border-radius:var(--radius-md);margin-bottom:16px;border:2px solid var(--border-soft)}
+.math-big{font-size:2.5em;font-weight:800;letter-spacing:.08em;margin:8px 0}
+.options-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:480px;margin:0 auto}
+.option-btn{font-size:1.65em;font-weight:800;padding:16px;border-radius:var(--radius-md);background:var(--bg-card);border:3px solid var(--blue);box-shadow:var(--shadow-sm)}
+.option-btn:hover{background:#EDF5FF}
+.option-btn.is-wrong{background:#FDECEC;border-color:var(--red);opacity:.7}
+.keypad-display{font-size:2.2em;font-weight:800;min-height:60px;background:#fff;border:3px solid var(--blue);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;max-width:240px;margin:0 auto 14px;letter-spacing:.1em}
+.keypad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:300px;margin:0 auto}
+.key-btn{font-size:1.5em;font-weight:800;padding:15px;border-radius:var(--radius-md);background:var(--bg-soft);border:2px solid var(--border-soft)}
+.mts-model-stage{background:#fff;border:3.5px solid var(--forest);border-radius:var(--radius-lg);padding:18px 16px;max-width:360px;margin:0 auto 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);min-height:150px}
+.mts-model-label{font-size:.85em;font-weight:800;color:var(--forest-dark);margin-bottom:10px}
+.mts-options-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px;margin:0 auto}
+.mts-options-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:600px}
+@media (max-width:480px){.mts-options-grid.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mts-option-btn{background:#fff;border:3px solid var(--border-soft);border-radius:var(--radius-lg);padding:14px 10px;min-height:136px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)}
+.mts-option-btn:hover:not(:disabled){border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.mts-option-btn.mts-correct{background:#E4F5EC;border-color:var(--forest);box-shadow:0 0 0 3.5px var(--forest-light)}
+.mts-option-btn.mts-wrong{background:#FDECEC;border-color:var(--red);opacity:.6}
+.opt-hint{border-color:var(--yellow-dark)!important;box-shadow:0 0 0 4px var(--yellow)!important;animation:hintPulse 1.4s ease-in-out infinite}
+.num-big{font-size:3.4em;font-weight:800;color:var(--blue-dark);line-height:1}
+.num-word{font-size:1.7em;font-weight:800;color:var(--lilac-dark);text-transform:uppercase;letter-spacing:.06em}
+.obj-wrap{display:flex;flex-direction:column;gap:4px;align-items:center}
+.obj-row{display:flex;gap:4px;justify-content:center}
+.count-area{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:470px;margin:0 auto}
+.count-btn{background:#fff;border:3px solid var(--border-soft);border-radius:18px;width:76px;height:76px;font-size:2.4em;position:relative;display:flex;align-items:center;justify-content:center}
+.count-btn.done{border-color:var(--forest);background:#E4F5EC}
+.count-btn .n{position:absolute;bottom:-8px;right:-8px;background:var(--forest);color:#fff;border-radius:50%;width:30px;height:30px;font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.basket{min-height:150px;background:#FFF6E6;border:3px dashed #C88A4B;border-radius:var(--radius-lg);padding:14px;display:flex;align-items:center;justify-content:center;margin:12px auto;max-width:440px}
+.wagons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-end;min-height:76px;margin-bottom:14px}
+.wagon{width:58px;height:52px;border-radius:12px 12px 6px 6px;background:var(--red);color:#fff;font-weight:800;font-size:1.5em;display:flex;align-items:center;justify-content:center;border:3px solid var(--red-dark);position:relative}
+.wagon::after{content:"";position:absolute;bottom:-10px;left:8px;width:12px;height:12px;border-radius:50%;background:#22303A;box-shadow:26px 0 0 #22303A}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px;margin:0 auto}
+@media (max-width:480px){.memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mem-card{aspect-ratio:1/1;border-radius:var(--radius-md);border:3px solid var(--lilac);background:#F4F0FF;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2em;padding:6px;text-align:center}
+.mem-card.flipped{background:#fff;border-color:var(--blue)}
+.mem-card.matched{background:#E4F5EC;border-color:var(--forest);opacity:.88}
+.bridge-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.stone-btn{width:68px;height:68px;border-radius:50%;font-size:1.35em;font-weight:800;background:#EBE6D8;border:3px solid #C4BCA6}
+.stone-btn.ok{background:var(--forest);color:#fff;border-color:var(--forest-dark)}
+.stone-btn.no{background:#FDECEC;border-color:var(--red)}
+.flash-card{max-width:360px;margin:0 auto 16px;min-height:200px;border-radius:var(--radius-lg);border:4px solid var(--lilac);background:#F7F4FF;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;width:100%}
+.flash-card.back{background:#fff;border-color:var(--forest)}
+.table-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:520px;margin:0 auto 16px}
+.table-line{background:#fff;padding:9px 12px;border-radius:12px;border:2px solid var(--border-soft);font-size:1.15em;font-weight:700;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.table-line.current{border-color:var(--yellow-dark);box-shadow:0 0 0 3px var(--yellow);background:#FFFDF2}
+.table-line.ok{border-color:var(--forest);background:#EDF8F2}
+.blank{display:inline-flex;min-width:46px;justify-content:center;border-bottom:3px dashed var(--blue);color:var(--blue-dark)}
+.feedback-panel{margin-top:16px;padding:16px;border-radius:var(--radius-md);border:2.5px solid var(--forest);background:#EDF8F2}
+.feedback-panel.guide{border-color:var(--yellow-dark);background:#FFF9EB}
+.visual-aid-box{margin:12px 0;padding:12px;background:#fff;border-radius:var(--radius-sm);border:1.5px solid var(--border-soft);overflow-x:auto}
+.pyth-table{width:100%;border-collapse:collapse;font-size:.9em;text-align:center;background:#fff}
+.pyth-table th,.pyth-table td{border:1px solid var(--border-soft);padding:6px 4px;min-width:28px}
+.pyth-table td{cursor:pointer}
+.pyth-table th{background:var(--bg-soft);font-weight:800}
+.pyth-table td.hl-rc{background:#E1F2FD}
+.pyth-table td.hl-cell{background:var(--yellow);font-weight:800;font-size:1.05em}
+.lvl-0{background:#F5F5F5!important}.lvl-1{background:#FFE8D6!important}.lvl-2{background:#FFF3C4!important}.lvl-3{background:#D8F0FA!important}.lvl-4{background:#D7F0DD!important}
+.modal-backdrop{position:fixed;inset:0;background:rgba(34,48,58,.62);display:flex;align-items:center;justify-content:center;z-index:1000;padding:12px}
+.modal-box{background:var(--bg-cream);border-radius:var(--radius-lg);max-width:780px;width:100%;max-height:92vh;overflow-y:auto;padding:20px;border:3px solid var(--forest);box-shadow:var(--shadow-md)}
+.garden-canvas{position:relative;width:100%;height:290px;border-radius:var(--radius-lg);background:linear-gradient(180deg,#D5EFFC 0%,#E7F7FE 50%,#BCE3C6 50%,#86C598 100%);border:3px solid var(--forest);overflow:hidden;margin-bottom:14px}
+.garden-house-anchor{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);pointer-events:none}
+.garden-item{position:absolute;cursor:pointer;user-select:none;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.tab-btn{padding:8px 13px;border-radius:999px;background:var(--bg-soft);font-weight:700;font-size:.88em;border:2px solid transparent;min-height:40px}
+.tab-btn.active{background:var(--forest);color:#fff}
+.set-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--forest-dark);color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;z-index:2000;box-shadow:var(--shadow-md);max-width:92vw;text-align:center}
+.page-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.page-head h2{margin:0;color:var(--forest-dark)}
+.parent-doc{max-width:760px;margin:0 auto;line-height:1.7}
+.parent-doc .parent-intro{background:#FFF9E4;border:2px solid var(--yellow-dark);border-radius:var(--radius-md);padding:14px 18px;margin-bottom:8px}
+.parent-doc .parent-h{background:var(--forest);color:#fff;border-radius:12px;padding:8px 14px;margin:22px 0 10px;font-size:1.12em}
+.parent-doc h4{color:var(--forest);margin:14px 0 4px}
+.parent-doc li{margin-bottom:6px}
+.parent-doc .parent-sign{text-align:center;font-style:italic;font-weight:800;color:var(--red-dark);font-size:1.1em}
+.parent-tag{display:inline-block;border:2px solid var(--red);color:var(--red-dark);border-radius:999px;padding:3px 14px;font-weight:800;font-size:.85em}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top-bar" class="top-bar">
+    <button class="profile-pill" onclick="App.navigate('collection')" title="Il tuo personaggio e la tua casetta">
+      <span class="avatar-mini" id="top-avatar"></span>
+      <span>
+        <span style="display:block;font-weight:800;font-size:1.05em">Tabellandia</span>
+        <span style="display:block;font-size:.78em;color:var(--forest);font-weight:700">🧢 Il mio personaggio</span>
+      </span>
+    </button>
+    <div class="stats-pills">
+      <span class="stat-badge" title="Cristalli magici delle tabelline">💎 <span id="stat-crystals">0</span>/10</span>
+      <span class="stat-badge" title="Stelle del bosco">⭐ <span id="stat-stars">0</span></span>
+      <span class="stat-badge" title="Monete del bosco">🪙 <span id="stat-coins">0</span></span>
+      <span class="stat-badge" title="Semi magici">🌱 <span id="stat-seeds">0</span></span>
+      <button class="btn btn-sm" onclick="App.navigate('home')" aria-label="Torna alla schermata iniziale">🏠</button>
+      <button class="btn btn-sm" onclick="App.openSettings()" aria-label="Impostazioni e accessibilità">⚙️</button>
+    </div>
+  </header>
+  <main id="view-root"><p style="text-align:center;padding:40px">Il bosco si sta svegliando…</p></main>
+</div>
+<div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)App.closeModal()">
+  <div class="modal-box" id="modal-content"></div>
+</div>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ======================= 1. DATI ======================= */
+const APP_META = {
+  title: "TABELLANDIA – Il Bosco Magico",
+  subtitle: "«Un'avventura tra numeri, funghi magici e piccoli grandi talenti».",
+  author: "Ideato e creato dalla maestra Anna Mastroianni",
+  signature: "«Con affetto, per tutti i miei piccoli esploratori e le mie piccole esploratrici»."
+};
+
+const WELCOME_LETTER = [
+  "Cari bambini e care bambine,",
+  "ho creato questo bosco magico apposta per voi!",
+  "Qui ognuno di voi avrà un personaggio, una casetta fungo, un giardino da far fiorire e una meravigliosa avventura da vivere.",
+  "Insieme esploreremo il bosco, recupereremo cristalli magici, aiuteremo i suoi abitanti e diventeremo sempre più esperti delle tabelline e dei numeri.",
+  "Ricordate: non importa essere i più veloci e non importa se qualche volta sbagliate.",
+  "Ogni errore è un'occasione per imparare, ogni tentativo è un piccolo passo avanti e ogni conquista racconta qualcosa di speciale di voi.",
+  "Ognuno ha i suoi tempi e il suo modo di imparare: seguite il vostro passo, con pazienza e fiducia. Quando qualcosa vi sembra difficile, non arrendetevi: riprovate, perché è proprio così che si diventa grandi, in matematica e nella vita.",
+  "Sono sicura che insieme faremo grandi cose!",
+  "Buona avventura nel nostro bosco magico!",
+  "Con tanto affetto,",
+  "La vostra maestra Anna Mastroianni"
+];
+
+const HOW_TO = [
+  ["🍄", "Le tabelline del bosco", "esplora la mappa, gioca e recupera i 10 cristalli magici."],
+  ["🧠", "Memorizza", "carte magiche, tabelline da completare e da ascoltare."],
+  ["🌈", "Associazione", "osserva il modello e trova quello uguale."],
+  ["🔢", "Numeri e quantità", "conta, abbina e metti in ordine i numeri fino a 10."],
+  ["📖", "Il libro magico", "tavola pitagorica e strategie: usalo quando vuoi!"],
+  ["👨‍👩‍👧", "Per mamma e papà", "c'è un messaggio speciale con tutte le spiegazioni."],
+  ["🏡", "Il mio angolo", "decora la casetta e fai fiorire il giardino con i premi."]
+];
+
+const TERRITORIES = [
+  { id:1, name:"Il Villaggio dei Funghi", guide:"Grande Saggio", role:"il custode dei funghi", color:"#E05252",
+    intro:"Benvenuto nel Villaggio dei Funghi! Qui ogni numero moltiplicato per 1 resta se stesso, come una casetta fungo ben salda nel prato!",
+    strategy:"Ogni numero moltiplicato per 1 rimane invariato (es. 7 × 1 = 7)." },
+  { id:2, name:"Il Ponte dei Gemelli", guide:"Gnomo Gemello", role:"l'amico del ruscello", color:"#3B82F6",
+    intro:"Ciao piccolo esploratore! Sul Ponte dei Gemelli tutto si raddoppia: per fare × 2 somma il numero a se stesso!",
+    strategy:"Moltiplicare per 2 significa fare il doppio (es. 6 × 2 = 6 + 6 = 12)." },
+  { id:3, name:"Il Prato delle Farfalle", guide:"Fatina Lilla", role:"l'amica delle farfalle", color:"#D4749E",
+    intro:"Che bello vederti tra i fiori! Per trovare × 3 fai prima il doppio e poi aggiungi ancora un gruppo.",
+    strategy:"Per × 3 fai il doppio del numero e aggiungi un altro gruppo (es. 4 × 3 = 8 + 4 = 12)." },
+  { id:4, name:"La Foresta delle Quattro Querce", guide:"Gnomo Quercia", role:"il guardiano del bosco", color:"#2E7D5B",
+    intro:"Salve amico del bosco! Tra le Quattro Querce si calcola facendo il doppio del doppio!",
+    strategy:"Per × 4 fai il doppio del doppio (es. 6 × 4 → doppio di 6 è 12 → doppio di 12 è 24)." },
+  { id:5, name:"Il Giardino delle Cinque Stelle", guide:"Fatina Stella", role:"la fatina dei petali", color:"#D49E1A",
+    intro:"Guarda che fiori luminosi! I numeri del 5 si contano a 5 a 5 e finiscono sempre con 0 oppure con 5!",
+    strategy:"Conta per 5: i risultati finiscono sempre con 0 (numeri pari) o con 5 (numeri dispari)." },
+  { id:6, name:"La Grotta dei Cristalli", guide:"Gnomo Brillante", role:"il cercatore di gemme", color:"#26877F",
+    intro:"Benvenuto nella Grotta dei Cristalli! Per fare × 6 usa la tabellina del 5 e aggiungi un gruppo in più.",
+    strategy:"Usa la tabellina del 5 e aggiungi un gruppo (es. 6 × 4 = 5 × 4 + 4 = 20 + 4 = 24)." },
+  { id:7, name:"Il Sentiero dei Sette Misteri", guide:"Gnomo Curioso", role:"l'esploratore con lanterna", color:"#7C5CE0",
+    intro:"Segui la mia lanterna: se scomponi il 7 in 5 + 2 ogni calcolo diventa facilissimo!",
+    strategy:"Scomponi 7 in 5 + 2 (es. 7 × 4 = 5 × 4 + 2 × 4 = 20 + 8 = 28)." },
+  { id:8, name:"Il Lago delle Ninfee Magiche", guide:"Fatina Ninfea", role:"l'amica delle rane e dei pesci", color:"#2B7CB8",
+    intro:"Splash! Sul Lago delle Ninfee Magiche la tabellina dell'8 è il doppio della tabellina del 4!",
+    strategy:"Raddoppia il risultato della tabellina del 4 (es. 8 × 3 = doppio di 4 × 3 = doppio di 12 = 24)." },
+  { id:9, name:"La Collina delle Lucciole", guide:"Gnomo Lucciola", role:"il custode delle lanterne", color:"#A78BFA",
+    intro:"Guarda quante lucciole nella sera! Per moltiplicare per 9 fai × 10 e poi togli un solo gruppo!",
+    strategy:"Moltiplica per 10 e sottrai un gruppo (es. 9 × 6 = 60 − 6 = 54)." },
+  { id:10, name:"Il Grande Albero delle Tabelline", guide:"Gnomo Inventore", role:"il saggio della chioma d'oro", color:"#1E593F",
+    intro:"Sei arrivato al Grande Albero delle Tabelline! Moltiplicare per 10 trasforma ogni numero in decine!",
+    strategy:"Ogni numero moltiplicato per 10 forma delle decine: basta aggiungere uno 0 alla fine (es. 7 × 10 = 70)." }
+];
+
+const GAME_MODES = [
+  { id:"esplora", name:"Esplora e impara", icon:"🔍", desc:"Gruppi di funghetti, schieramenti e trucchi" },
+  { id:"scegli", name:"Raccogli i funghetti", icon:"🍄", desc:"Scegli il risultato corretto" },
+  { id:"ponte", name:"Il ponte magico", icon:"🌉", desc:"Attraversa il ruscello sui multipli giusti" },
+  { id:"lucciole", name:"Salva le lucciole", icon:"✨", desc:"Scrivi il risultato col tastierino" },
+  { id:"pozione", name:"La pozione delle tabelline", icon:"🧪", desc:"Scegli il fattore mancante" },
+  { id:"memory", name:"Il memory del bosco", icon:"🃏", desc:"Associa moltiplicazioni e risultati" },
+  { id:"detective", name:"Il detective dei funghetti", icon:"🕵️", desc:"Individua e correggi gli errori" },
+  { id:"ricostruisci", name:"Sentiero dei numeri", icon:"🐾", desc:"Completa la sequenza in ordine" }
+];
+
+const MEMO_MODES = [
+  { id:"carte", name:"Le carte magiche", icon:"🎴", desc:"Gira la carta: la sapevi?", color:"#7C5CE0", bg:"#F7F4FF" },
+  { id:"completa", name:"Completa la tabellina", icon:"✏️", desc:"Scrivi i risultati che mancano", color:"#2B7CB8", bg:"#F1F7FF" },
+  { id:"canta", name:"Ascolta e ripeti", icon:"🎵", desc:"Ascolta la tabellina e ripetila ad alta voce", color:"#D49E1A", bg:"#FFFBEB" },
+  { id:"specchio", name:"Tabellina a specchio", icon:"🪞", desc:"Scambia i numeri: il risultato non cambia", color:"#26877F", bg:"#EFFCFA" },
+  { id:"errori", name:"Ripasso dei miei errori", icon:"🔁", desc:"Le moltiplicazioni da ripassare", color:"#B83737", bg:"#FFF4F4" }
+];
+
+const VISUAL_MATCHING_CATALOG = {
+  forme:["circle","square","triangle","rectangle","diamond","oval"],
+  colori:["rosso","giallo","verde","blu","arancione","viola"],
+  numeri:["0","1","2","3","4","5","6","7","8","9"],
+  lettere:["A","B","C","D","E","F","G","H","I","L","M","N","O","P","Q","R","S","T","U","V","Z"],
+  frutta:["🍎","🍐","🍌","🍊","🍓","🍇","🍒","🍑"],
+  animali:["🐶","🐱","🐰","🐻","🦊","🐸","🐢","🦔"],
+  casa:["🪑","🛏️","🥛","🍽️","🥄","☕","🪥","🧹"],
+  giardino:["🌱","🌻","🪴","🌳","🥕","🍅","🪣","🧺"],
+  prato:["🌸","🌼","🌷","🌹","🌺","💐","🦋","🐞"]
+};
+const COLOR_HEX = { rosso:"#E05252", giallo:"#F6C945", verde:"#2E7D5B", blu:"#3B82F6", arancione:"#F97316", viola:"#8B5CF6" };
+
+const VISUAL_ACTIVITIES = [
+  { id:"forme", name:"Il bosco delle forme", desc:"Abbina cerchi, quadrati, triangoli, rettangoli, rombi e ovali", color:"#E05252", bg:"#FFF6F6" },
+  { id:"colori", name:"La magia dei colori", desc:"Riconosci e associa i cerchi colorati", color:"#A78BFA", bg:"#F7F4FF" },
+  { id:"numeri", name:"I numeri del bosco", desc:"Abbina le cifre identiche da 0 a 9", color:"#3B82F6", bg:"#F1F7FF" },
+  { id:"lettere", name:"Le lettere misteriose", desc:"Associa le lettere in stampato maiuscolo", color:"#7C5CE0", bg:"#F4F1FF" },
+  { id:"frutta", name:"Il cestino della frutta", desc:"Abbina i frutti golosi del bosco", color:"#D49E1A", bg:"#FFFBEB" },
+  { id:"animali", name:"Gli amici animali", desc:"Trova e abbina gli animaletti", color:"#3BB3A9", bg:"#EFFCFA" },
+  { id:"casa", name:"La casetta fungo", desc:"Abbina gli oggetti di casa", color:"#B83737", bg:"#FFF4F4" },
+  { id:"giardino", name:"Il giardino del bosco", desc:"Associa semi, piante e attrezzi", color:"#2E7D5B", bg:"#EFFAF4" },
+  { id:"prato", name:"Il prato fiorito", desc:"Abbina i fiori e gli insetti del prato", color:"#D4749E", bg:"#FFF3F8" }
+];
+
+const NUMBER_ACTIVITIES = [
+  { id:"conto", name:"Conto con te", icon:"👆", desc:"Tocca gli oggetti uno alla volta e conta insieme", color:"#3BB3A9", bg:"#EFFCFA" },
+  { id:"conta", name:"Quanti sono?", icon:"🍎", desc:"Conta gli oggetti e tocca il numero", color:"#E05252", bg:"#FFF6F6" },
+  { id:"quantita", name:"Trova la quantità", icon:"🧺", desc:"Guarda il numero e scegli il gruppo giusto", color:"#D49E1A", bg:"#FFFBEB" },
+  { id:"costruisci", name:"Riempi il cestino", icon:"➕", desc:"Metti tanti oggetti quanti dice il numero", color:"#2E7D5B", bg:"#EFFAF4" },
+  { id:"dado", name:"Il dado magico", icon:"🎲", desc:"Abbina i pallini del dado al numero", color:"#3B82F6", bg:"#F1F7FF" },
+  { id:"uguali", name:"Stessa quantità", icon:"🟰", desc:"Abbina i pallini agli oggetti", color:"#7C5CE0", bg:"#F4F1FF" },
+  { id:"parola", name:"Numero e parola", icon:"🔤", desc:"Abbina la cifra al suo nome", color:"#D4749E", bg:"#FFF3F8" },
+  { id:"dipiu", name:"Dove ce ne sono di più?", icon:"⚖️", desc:"Confronta i gruppi di oggetti", color:"#2B7CB8", bg:"#E1F2FD" },
+  { id:"treno", name:"Il trenino dei numeri", icon:"🚂", desc:"Metti i numeri in ordine", color:"#B83737", bg:"#FFF4F4" }
+];
+
+const PARENT_MESSAGE_HTML = "<div class=\"parent-intro\"><p>Care mamme e cari papà,</p><p>questo messaggio è <b>per voi</b>: vi spiega come funziona <b>Tabellandia – Il Bosco Magico</b>, l'app che ho preparato per aiutare i vostri bambini a imparare le tabelline e a giocare con i numeri, a scuola e a casa.</p><p>Dentro l'app i bambini trovano un bosco magico da esplorare: un villaggio di casette fungo, dieci territori (uno per ogni tabellina), cristalli magici da recuperare, un personaggio da personalizzare e un giardino da far fiorire con i premi guadagnati.</p></div><h3 class=\"parent-h\">Come si entra nell'app</h3><ul><li>Basta aprire il <b>link</b> che vi ho inviato, da tablet, computer o smartphone. Non serve installare nulla.</li><li><b>Non servono nome, password o registrazione</b>: il bambino entra e inizia subito a giocare.</li><li>L'app <b>non raccoglie alcun dato personale</b>: nessun nome, nessuna email, nessuna foto.</li><li>Funziona meglio con un browser aggiornato (Chrome, Safari, Edge o Firefox). La lettura ad alta voce dipende dal dispositivo e su alcuni potrebbe non essere disponibile.</li></ul><h3 class=\"parent-h\">Come vengono salvati i progressi e il giardino</h3><p>Il bambino <b>non deve fare niente</b>: l'app salva tutto da sola ogni volta che risponde a una domanda, guadagna un premio, pianta un seme nel giardino o cambia il suo personaggio. Quando riapre il link, ritrova tutto come l'aveva lasciato.</p><p>Il salvataggio avviene <b>soltanto nel browser del dispositivo che si sta usando</b>. Per questo è importante sapere che:</p><ul><li><b>conviene usare sempre lo stesso dispositivo e lo stesso browser</b>: su un altro tablet o telefono il bambino ritroverebbe un bosco nuovo, perché i progressi non passano da un dispositivo all'altro;</li><li>la <b>navigazione in incognito</b> non conserva i progressi;</li><li>se si <b>cancellano i dati di navigazione</b> (cronologia, cookie, dati dei siti), i progressi si perdono;</li><li>se più fratelli usano lo stesso dispositivo, condividono lo stesso bosco. Nelle Impostazioni c'è il pulsante <b>«Ricomincia da capo»</b>, che azzera tutto per un nuovo bambino (i progressi precedenti vengono cancellati).</li></ul><p>Se volete farmi conoscere i progressi, il bambino può aprire <b>«Progressi e diploma»</b>, premere <b>«Copia il riepilogo»</b> e incollarlo in un messaggio.</p><h3 class=\"parent-h\">Le sezioni dell'app</h3><p>Nella schermata iniziale si trovano la mia lettera di benvenuto per i bambini (che si può anche ascoltare), la <b>missione del giorno</b> e tutte le attività, divise in cinque aree.</p><h4>1. Le tabelline del bosco</h4><ul><li><b>Inizia l'avventura</b>: la mappa dei 10 territori, uno per ogni tabellina. Ogni territorio ha un abitante che insegna un trucco per ricordarla. Il cerchio dorato indica la tappa consigliata.</li><li><b>Giochi delle tabelline</b>: si sceglie la tabellina e poi il gioco: <i>Esplora e impara</i> (gruppi di funghetti, schieramenti e linea dei numeri), <i>Raccogli i funghetti</i> (scelta del risultato), <i>Il ponte magico</i> (riconoscere i multipli), <i>Salva le lucciole</i> (scrivere il risultato), <i>La pozione</i> (trovare il numero mancante), <i>Il memory del bosco</i>, <i>Il detective dei funghetti</i> (scoprire gli errori) e <i>Il sentiero dei numeri</i> (mettere in ordine i risultati).</li><li><b>La palestra della memoria</b>: esercizi misti su tutte le tabelline, scelti dall'app in base agli errori e a ciò che il bambino sta ancora consolidando. C'è anche la <i>Sfida con te stesso</i>, per superare il proprio record.</li><li><b>Il libro magico</b>: tavola pitagorica, tutte le tabelline, gruppi di funghetti, schieramenti, linea dei numeri e strategie di calcolo. È uno <b>strumento compensativo</b> che il bambino può aprire in qualsiasi momento, anche durante un esercizio.</li></ul><h4>2. Memorizza le tabelline</h4><ul><li><b>Le carte magiche</b>: il bambino pensa al risultato, gira la carta e dice con sincerità se la sapeva o se deve ripassarla.</li><li><b>Completa la tabellina</b>: si scrivono i risultati mancanti di una tabellina.</li><li><b>Ascolta e ripeti</b>: l'app legge la tabellina riga per riga; poi si possono nascondere i risultati e provare a dirli da soli.</li><li><b>Tabellina a specchio</b>: scambiando i numeri il risultato non cambia (3 × 7 = 7 × 3).</li><li><b>Ripasso dei miei errori</b>: ripropone le moltiplicazioni sbagliate, finché non vengono imparate.</li></ul><h4>3. Attività di associazione</h4><p>Nove attività semplificate: in alto c'è un modello e il bambino tocca l'immagine uguale. Riguardano forme, colori, cifre, lettere, frutta, animali, oggetti della casa, giardino e fiori del prato. Sono pensate per allenare l'attenzione, l'osservazione e la discriminazione visiva.</p><h4>4. Numeri e quantità fino a 10</h4><ul><li><b>Conto con te</b>: si toccano gli oggetti uno alla volta e la voce conta insieme al bambino.</li><li><b>Quanti sono?</b> e <b>Trova la quantità</b>: si abbinano gli oggetti al numero e il numero agli oggetti.</li><li><b>Riempi il cestino</b>: si mettono nel cestino tanti oggetti quanti indica il numero.</li><li><b>Il dado magico</b> e <b>Stessa quantità</b>: si abbinano i pallini del dado al numero o a un gruppo di oggetti.</li><li><b>Numero e parola</b>: si abbina la cifra al suo nome (3 = tre).</li><li><b>Dove ce ne sono di più?</b>: si confrontano gruppi di oggetti.</li><li><b>Il trenino dei numeri</b>: si mettono in ordine i numeri da 1 a 5 o da 1 a 10.</li></ul><h4>5. Il mio angolo</h4><ul><li><b>Casetta e giardino</b>: con i premi guadagnati (stelle, monete e semi magici) il bambino personalizza il suo folletto e la sua casetta fungo, pianta fiori e alberi e invita gli animaletti del bosco.</li><li><b>Progressi e diploma</b>: i cristalli recuperati, una tavola pitagorica colorata che mostra le moltiplicazioni consolidate e quelle da allenare, le attività svolte e un diploma da guardare insieme.</li><li><b>Impostazioni</b>: tutte le regolazioni descritte più avanti.</li></ul><h3 class=\"parent-h\">Esercizi a difficoltà graduata: ogni bambino sceglie il suo percorso</h3><p>Nell'app gli esercizi sono organizzati <b>per livelli di difficoltà crescente</b>, così ogni bambino può partire dal punto giusto per lui:</p><ol><li><b>osservare e abbinare</b> (attività di associazione);</li><li><b>contare e collegare numeri e quantità</b> fino a 10;</li><li><b>scoprire il significato</b> della moltiplicazione con immagini, gruppi e schieramenti (Esplora e impara, Libro magico);</li><li><b>riconoscere</b> il risultato giusto tra alcune possibilità;</li><li><b>ricordare e scrivere</b> il risultato da soli;</li><li><b>allenarsi in modo misto</b> e sfidare se stessi (Palestra della memoria e Sfida).</li></ol><p><b>Non c'è un ordine obbligatorio</b>: ogni bambino può scegliere liberamente l'attività che preferisce, tornare indietro, ripetere un gioco tutte le volte che vuole o passare a uno più difficile quando si sente pronto. Il cerchio dorato sulla mappa e la missione del giorno sono soltanto suggerimenti.</p><p>Nessun esercizio è a tempo: <b>non conta la velocità</b>, conta l'impegno.</p><h3 class=\"parent-h\">Come l'app aiuta quando il bambino sbaglia</h3><ul><li>Gli errori non vengono mai sottolineati in modo negativo: compaiono sempre <b>messaggi di incoraggiamento</b>.</li><li>Nelle tabelline l'app spiega l'errore (per esempio «hai contato un gruppo in meno»), mostra i funghetti disegnati, suggerisce una strategia e poi ripropone esercizi simili per fissare il ricordo.</li><li>Nelle attività di associazione e con i numeri, dopo un errore la risposta giusta viene <b>illuminata</b>, così il bambino può comunque arrivare al successo.</li></ul><h3 class=\"parent-h\">Le impostazioni (il pulsante con l'ingranaggio)</h3><ul><li><b>Lettura vocale automatica</b> di consegne, domande e spiegazioni (c'è sempre anche il pulsante «Ascolta»).</li><li><b>Aiuto facilitato</b>: nelle attività di associazione e con i numeri la risposta giusta è illuminata fin dall'inizio (apprendimento senza errore).</li><li><b>Quante risposte mostrare</b> (2, 3 o 4) e <b>numeri fino a 5 o fino a 10</b>.</li><li><b>Quanti esercizi</b> per ogni attività (4, 6 o 10).</li><li><b>Testo grande</b>, <b>alta leggibilità</b>, <b>stimolazione visiva ridotta</b>, suoni e animazioni attivabili o disattivabili.</li></ul><p>Se vostro figlio si stanca facilmente o ha bisogno di più sostegno, potete scegliere meno risposte, meno esercizi e attivare la lettura vocale e l'aiuto facilitato.</p><h3 class=\"parent-h\">Qualche consiglio per voi</h3><ul><li>Bastano <b>10-15 minuti al giorno</b>: è meglio poco e spesso che tanto tutto insieme.</li><li>Lasciate che sia il bambino a <b>scegliere</b> il gioco: la motivazione nasce dalla libertà.</li><li>Restategli accanto, soprattutto all'inizio, ma <b>senza sostituirvi a lui</b>: lasciategli il tempo di pensare.</li><li><b>Lodate l'impegno</b> più del risultato e incoraggiatelo a riprovare quando sbaglia.</li><li>Leggete insieme a lui la mia lettera di benvenuto e guardate insieme il giardino e il diploma: sono piccole conquiste da festeggiare.</li></ul><p>Vi ringrazio per la collaborazione: insieme possiamo aiutare ogni bambino a crescere con fiducia, al proprio passo.</p><p>Per qualsiasi dubbio, sono a vostra disposizione.</p><p class=\"parent-sign\">Con affetto, la maestra Anna Mastroianni</p>";
+
+const NUM_WORDS = ["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci"];
+const COUNT_EMOJI = ["🍎","🍄","⭐","🐞","🌸","🦋","🐟","🍓","🌰","🐝"];
+
+const GARDEN_ITEMS = [
+  { id:"seed_flower", name:"Fiore Arcobaleno", currency:"seeds", cost:1, emoji:"🌺" },
+  { id:"seed_tree", name:"Alberello Fatato", currency:"seeds", cost:2, emoji:"🌳" },
+  { id:"seed_mush", name:"Funghetto d'Oro", currency:"seeds", cost:2, emoji:"🍄" },
+  { id:"animal_squirrel", name:"Scoiattolo Amico", currency:"coins", cost:20, emoji:"🐿️" },
+  { id:"animal_hedgehog", name:"Riccio Curioso", currency:"coins", cost:20, emoji:"🦔" },
+  { id:"animal_butterfly", name:"Farfalla Lilla", currency:"coins", cost:15, emoji:"🦋" },
+  { id:"animal_bunny", name:"Coniglietto del Bosco", currency:"coins", cost:25, emoji:"🐇" },
+  { id:"decor_lantern", name:"Lanterna del Sentiero", currency:"coins", cost:18, emoji:"🏮" },
+  { id:"decor_fireflies", name:"Sciame di Lucciole", currency:"coins", cost:30, emoji:"✨" }
+];
+const HOUSE_COLORS = [
+  { hex:"#E05252", label:"Rosso Funghetto" }, { hex:"#A78BFA", label:"Lilla Magico" }, { hex:"#5BB5E8", label:"Azzurro Cielo" },
+  { hex:"#F6C945", label:"Giallo Caldo" }, { hex:"#F4A6C8", label:"Rosa Delicato" }, { hex:"#2E7D5B", label:"Verde Bosco" }
+];
+const HOUSE_DECORS = [ { id:"none", label:"Classica" }, { id:"flowers", label:"🌸 Fiorita" }, { id:"lantern", label:"🏮 Con lanterna" }, { id:"crystal", label:"💎 Con cristallo" } ];
+const HAT_COLORS = [ { hex:"#E05252", label:"Rosso" }, { hex:"#F6C945", label:"Giallo" }, { hex:"#5BB5E8", label:"Azzurro" }, { hex:"#A78BFA", label:"Lilla" }, { hex:"#F4A6C8", label:"Rosa" }, { hex:"#2E7D5B", label:"Verde" } ];
+const SKIN_COLORS = [ { hex:"#F9D9B9", label:"Chiaro" }, { hex:"#E8B88A", label:"Dorato" }, { hex:"#C68B59", label:"Ambrato" }, { hex:"#8D5B3C", label:"Scuro" } ];
+const ACCESSORIES = [ { id:"none", label:"Nessuno" }, { id:"star", label:"⭐ Stella" }, { id:"flower", label:"🌸 Fiore" }, { id:"crown", label:"👑 Corona" }, { id:"glasses", label:"👓 Occhiali" } ];
+
+const BADGES = [
+  { id:"explorer", name:"Esploratore del Bosco", icon:"🧭", desc:"Completa la tua prima missione" },
+  { id:"detective", name:"Detective dei Funghetti", icon:"🕵️", desc:"Correggi un errore con successo" },
+  { id:"double", name:"Amico del Ponte Magico", icon:"🌉", desc:"Recupera il cristallo del 2" },
+  { id:"crystals3", name:"Custode dei Cristalli", icon:"💎", desc:"Recupera 3 cristalli magici" },
+  { id:"book", name:"Saggio del Libro Magico", icon:"📖", desc:"Consulta il Libro Magico durante un esercizio" },
+  { id:"gardener", name:"Giardiniere del Bosco", icon:"🌱", desc:"Pianta un seme magico nel giardino" },
+  { id:"counter", name:"Amico dei Numeri", icon:"🔢", desc:"Completa un'attività con i numeri fino a 10" },
+  { id:"observer", name:"Occhio di Falco", icon:"🦉", desc:"Completa un'attività di associazione" },
+  { id:"memo", name:"Memoria di Ferro", icon:"🧠", desc:"Completa un'attività per memorizzare" },
+  { id:"master", name:"Grande Eroe di Tabellandia", icon:"👑", desc:"Recupera tutti i 10 cristalli" }
+];
+const MASTERY = [
+  { lvl:0, text:"Da esplorare", sym:"○" }, { lvl:1, text:"Sto scoprendo", sym:"◔" }, { lvl:2, text:"Mi sto allenando", sym:"◑" },
+  { lvl:3, text:"Sto diventando esperto", sym:"◕" }, { lvl:4, text:"Ho consolidato", sym:"★" }
+];
+
+/* ======================= 2. UTILITÀ ======================= */
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const shuffle = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+function distinctNums(target, k, max) {
+  const s = new Set([target]); k = Math.min(k, max);
+  while (s.size < k) s.add(rnd(1, max));
+  return shuffle([...s]);
+}
+
+/* ======================= 3. ILLUSTRAZIONI SVG ======================= */
+const SVGArt = {
+  matchingStimulus(cat, item, size = 92) {
+    if (cat === "forme") {
+      const f = "#3B82F6", s = "#1D4ED8"; let sh = "";
+      if (item === "circle") sh = `<circle cx="50" cy="50" r="34" fill="${f}" stroke="${s}" stroke-width="2.6"/>`;
+      else if (item === "square") sh = `<rect x="18" y="18" width="64" height="64" rx="4" fill="${f}" stroke="${s}" stroke-width="2.6"/>`;
+      else if (item === "triangle") sh = `<polygon points="50,15 86,81 14,81" fill="${f}" stroke="${s}" stroke-width="2.6" stroke-linejoin="round"/>`;
+      else if (item === "rectangle") sh = `<rect x="10" y="28" width="80" height="44" rx="4" fill="${f}" stroke="${s}" stroke-width="2.6"/>`;
+      else if (item === "diamond") sh = `<polygon points="50,12 84,50 50,88 16,50" fill="${f}" stroke="${s}" stroke-width="2.6" stroke-linejoin="round"/>`;
+      else sh = `<ellipse cx="50" cy="50" rx="40" ry="25" fill="${f}" stroke="${s}" stroke-width="2.6"/>`;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">${sh}</svg>`;
+    }
+    if (cat === "colori") return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="${COLOR_HEX[item]}" stroke="#22303A" stroke-width="2.5"/></svg>`;
+    if (cat === "numeri" || cat === "lettere") return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="71" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-size="62" font-weight="800" fill="#1D4ED8">${item}</text></svg>`;
+    const fs = Math.round(size * 0.74);
+    return `<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;background:#fff;font-size:${fs}px;line-height:1;user-select:none">${item}</span>`;
+  },
+
+  visualIcon(id, size = 56) {
+    switch (id) {
+      case "forme": return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="21" cy="21" r="10" fill="#E05252" stroke="#22303A" stroke-width="1.6"/><polygon points="44,11 55,31 33,31" fill="#F6C945" stroke="#22303A" stroke-width="1.6"/><rect x="12" y="36" width="18" height="18" rx="3" fill="#3B82F6" stroke="#22303A" stroke-width="1.6"/><polygon points="44,35 54,45 44,55 34,45" fill="#48A878" stroke="#22303A" stroke-width="1.4"/></svg>`;
+      case "colori": return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 42 A22 22 0 0 1 54 42" fill="none" stroke="#E05252" stroke-width="5" stroke-linecap="round"/><path d="M15 42 A17 17 0 0 1 49 42" fill="none" stroke="#F6C945" stroke-width="5" stroke-linecap="round"/><path d="M20 42 A12 12 0 0 1 44 42" fill="none" stroke="#3B82F6" stroke-width="5" stroke-linecap="round"/><circle cx="18" cy="51" r="4" fill="#A78BFA"/><circle cx="32" cy="51" r="4" fill="#48A878"/><circle cx="46" cy="51" r="4" fill="#F4A6C8"/></svg>`;
+      case "numeri": return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="21" height="23" rx="6" fill="#E1F2FD" stroke="#1D4ED8" stroke-width="1.6"/><text x="18.5" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#1D4ED8">1</text><rect x="35" y="11" width="21" height="23" rx="6" fill="#FFF3C4" stroke="#D49E1A" stroke-width="1.6"/><text x="45.5" y="27" text-anchor="middle" font-size="15" font-weight="800" fill="#B83737">2</text><rect x="21" y="35" width="22" height="23" rx="6" fill="#E3F5EC" stroke="#2E7D5B" stroke-width="1.6"/><text x="32" y="51" text-anchor="middle" font-size="15" font-weight="800" fill="#1E593F">3</text></svg>`;
+      case "lettere": return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="13" width="22" height="22" rx="5" fill="#F4F0FF" stroke="#7C5CE0" stroke-width="1.6"/><text x="20" y="29" text-anchor="middle" font-size="15" font-weight="800" fill="#7C5CE0">A</text><rect x="33" y="16" width="22" height="22" rx="5" fill="#FCECF4" stroke="#D4749E" stroke-width="1.6"/><text x="44" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#B83737">B</text><rect x="20" y="36" width="22" height="22" rx="5" fill="#E1F2FD" stroke="#2B7CB8" stroke-width="1.6"/><text x="31" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#1D4ED8">C</text></svg>`;
+      case "frutta": return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="23" cy="26" r="10" fill="#E05252" stroke="#22303A" stroke-width="1.5"/><path d="M23 16 Q26 10 30 13" stroke="#2E7D5B" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="42" cy="27" r="9.5" fill="#F6C945" stroke="#22303A" stroke-width="1.5"/><path d="M12 34 L52 34 L46 53 L18 53 Z" fill="#C88A4B" stroke="#22303A" stroke-width="1.6" stroke-linejoin="round"/><line x1="15" y1="43" x2="49" y2="43" stroke="#7A4E24" stroke-width="1.5"/></svg>`;
+      case "animali": return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="25" cy="18" rx="4.5" ry="12" fill="#FFFDF6" stroke="#22303A" stroke-width="1.5"/><ellipse cx="39" cy="18" rx="4.5" ry="12" fill="#FFFDF6" stroke="#22303A" stroke-width="1.5"/><ellipse cx="25" cy="18" rx="2" ry="8" fill="#F4A6C8"/><ellipse cx="39" cy="18" rx="2" ry="8" fill="#F4A6C8"/><circle cx="32" cy="39" r="16" fill="#FFFDF6" stroke="#22303A" stroke-width="1.6"/><circle cx="26.5" cy="36" r="2" fill="#22303A"/><circle cx="37.5" cy="36" r="2" fill="#22303A"/><polygon points="30,41 34,41 32,44" fill="#F4A6C8"/><path d="M28 46 Q32 49 36 46" stroke="#22303A" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+      case "casa": return SVGArt.mushroomHouse({ capColor:"#E05252", decor:"lantern" }, size);
+      case "giardino": return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="45" width="48" height="10" rx="5" fill="#8D5B3C"/><path d="M22 45 L22 28" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round"/><ellipse cx="16" cy="30" rx="6" ry="3.5" fill="#48A878" stroke="#22303A" stroke-width="1.2"/><ellipse cx="28" cy="27" rx="6" ry="3.5" fill="#48A878" stroke="#22303A" stroke-width="1.2"/><rect x="34" y="25" width="16" height="14" rx="4" fill="#5BB5E8" stroke="#22303A" stroke-width="1.5"/><path d="M34 31 L27 24" stroke="#2B7CB8" stroke-width="3" stroke-linecap="round"/></svg>`;
+      default: return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 54 L22 32" stroke="#2E7D5B" stroke-width="2.8" stroke-linecap="round"/><circle cx="22" cy="24" r="5" fill="#F4A6C8"/><circle cx="16" cy="29" r="5" fill="#F4A6C8"/><circle cx="28" cy="29" r="5" fill="#F4A6C8"/><circle cx="22" cy="34" r="5" fill="#F4A6C8"/><circle cx="22" cy="29" r="4.5" fill="#F6C945"/><path d="M44 54 L44 36" stroke="#2E7D5B" stroke-width="2.8" stroke-linecap="round"/><circle cx="44" cy="29" r="4.5" fill="#A78BFA"/><circle cx="39" cy="34" r="4.5" fill="#A78BFA"/><circle cx="49" cy="34" r="4.5" fill="#A78BFA"/><circle cx="44" cy="38" r="4.5" fill="#A78BFA"/><circle cx="44" cy="34" r="4" fill="#F6C945"/></svg>`;
+    }
+  },
+
+  mushroomHouse(cfg = {}, size = 68) {
+    const cap = cfg.capColor || "#E05252", d = cfg.decor || "none";
+    const extra = d === "flowers" ? `<circle cx="16" cy="52" r="3.5" fill="#F4A6C8"/><circle cx="48" cy="52" r="3.5" fill="#F6C945"/>`
+      : d === "lantern" ? `<rect x="44" y="34" width="6" height="8" rx="2" fill="#F6C945" stroke="#22303A" stroke-width="1"/>`
+      : d === "crystal" ? `<polygon points="32,4 36,11 32,18 28,11" fill="#5BB5E8" stroke="#22303A" stroke-width="1"/>` : "";
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="32" width="24" height="24" rx="6" fill="#FFFDF6" stroke="#22303A" stroke-width="1.6"/><path d="M10 34 C10 12, 54 12, 54 34 Z" fill="${cap}" stroke="#22303A" stroke-width="1.6"/><circle cx="22" cy="23" r="3.5" fill="#fff"/><circle cx="33" cy="18" r="4" fill="#fff"/><circle cx="43" cy="25" r="3.2" fill="#fff"/><rect x="28" y="42" width="8" height="14" rx="4" fill="#C88A4B" stroke="#22303A" stroke-width="1.2"/><circle cx="24" cy="40" r="2.6" fill="#F6C945" stroke="#22303A" stroke-width="1"/>${extra}</svg>`;
+  },
+
+  /* Folletto del bosco originale: viso tondo, cappello a punta, trecce facoltative */
+  avatar(cfg = {}, size = 54) {
+    const hat = cfg.hatColor || "#E05252", skin = cfg.skin || "#F9D9B9";
+    const braids = cfg.braids ? `<path d="M19 40 Q14 50 19 57" stroke="#8D5B3C" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M45 40 Q50 50 45 57" stroke="#8D5B3C" stroke-width="4.5" fill="none" stroke-linecap="round"/>` : "";
+    const acc = cfg.accessory === "crown" ? `<polygon points="25,18 28,10 32,15 36,10 39,18" fill="#F6C945" stroke="#22303A" stroke-width="1"/>`
+      : cfg.accessory === "flower" ? `<circle cx="42" cy="28" r="5" fill="#F4A6C8"/><circle cx="42" cy="28" r="2" fill="#F6C945"/>`
+      : cfg.accessory === "star" ? `<polygon points="32,6 34,11 39,11 35,14 36,19 32,16 28,19 29,14 25,11 30,11" fill="#F6C945" stroke="#22303A" stroke-width=".8"/>`
+      : cfg.accessory === "glasses" ? `<circle cx="27" cy="42" r="4.5" fill="none" stroke="#22303A" stroke-width="1.5"/><circle cx="37" cy="42" r="4.5" fill="none" stroke="#22303A" stroke-width="1.5"/><line x1="31.5" y1="42" x2="32.5" y2="42" stroke="#22303A" stroke-width="1.5"/>` : "";
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#E8F5EC"/>${braids}<circle cx="32" cy="43" r="14" fill="${skin}" stroke="#22303A" stroke-width="1.5"/><path d="M15 34 L32 4 L49 34 Z" fill="${hat}" stroke="#22303A" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="32" cy="34" rx="18" ry="4" fill="${hat}" stroke="#22303A" stroke-width="1.5"/><circle cx="27" cy="42" r="1.8" fill="#22303A"/><circle cx="37" cy="42" r="1.8" fill="#22303A"/><circle cx="23" cy="47" r="2.4" fill="#F4A6C8" opacity=".7"/><circle cx="41" cy="47" r="2.4" fill="#F4A6C8" opacity=".7"/><path d="M27 49 Q32 53 37 49" stroke="#22303A" stroke-width="2" fill="none" stroke-linecap="round"/>${acc}</svg>`;
+  },
+
+  character(id, size = 64) {
+    const t = TERRITORIES.find(x => x.id === id) || TERRITORIES[0];
+    const girl = /Fatina/.test(t.guide);
+    const skins = ["#F9D9B9","#E8B88A","#C68B59","#F9D9B9","#8D5B3C","#E8B88A","#F9D9B9","#C68B59","#E8B88A","#F9D9B9"];
+    const beard = id === 1 || id === 10 ? `<path d="M20 47 Q32 64 44 47 Q32 53 20 47 Z" fill="#fff" stroke="#22303A" stroke-width="1.2"/>` : "";
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="${t.color}26"/>${girl ? `<path d="M19 40 Q14 50 19 57" stroke="#F6C945" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M45 40 Q50 50 45 57" stroke="#F6C945" stroke-width="4.5" fill="none" stroke-linecap="round"/>` : ""}<circle cx="32" cy="43" r="14" fill="${skins[id - 1]}" stroke="#22303A" stroke-width="1.5"/>${beard}<path d="M15 34 L32 4 L49 34 Z" fill="${t.color}" stroke="#22303A" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="32" cy="34" rx="18" ry="4" fill="${t.color}" stroke="#22303A" stroke-width="1.5"/><circle cx="27" cy="42" r="1.8" fill="#22303A"/><circle cx="37" cy="42" r="1.8" fill="#22303A"/><path d="M27 48 Q32 52 37 48" stroke="#22303A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+  },
+
+  villageScene() {
+    return `<svg viewBox="0 0 680 150" width="100%" style="display:block;max-height:160px" aria-hidden="true"><defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CBEBFA"/><stop offset="100%" stop-color="#EAF8F0"/></linearGradient></defs><rect width="680" height="150" fill="url(#skyG)"/><ellipse cx="140" cy="145" rx="220" ry="50" fill="#8CD1A6"/><ellipse cx="520" cy="145" rx="250" ry="56" fill="#6BBF8E"/><rect x="0" y="118" width="680" height="34" fill="#48A878"/><path d="M310 118 Q335 134 305 150 L345 150 Q370 134 345 118 Z" fill="#5BB5E8"/><rect x="304" y="121" width="46" height="8" rx="3" fill="#C88A4B" stroke="#7A4E24" stroke-width="1.2"/><rect x="52" y="68" width="12" height="52" rx="4" fill="#8D5B3C"/><circle cx="58" cy="54" r="28" fill="#2E7D5B"/><rect x="606" y="64" width="14" height="56" rx="4" fill="#8D5B3C"/><circle cx="613" cy="50" r="30" fill="#2E7D5B"/><rect x="132" y="84" width="44" height="36" rx="8" fill="#FFFDF6" stroke="#22303A" stroke-width="1.5"/><path d="M118 86 C118 48, 190 48, 190 86 Z" fill="#E05252" stroke="#22303A" stroke-width="1.5"/><circle cx="138" cy="68" r="5" fill="#fff"/><circle cx="156" cy="60" r="6" fill="#fff"/><circle cx="173" cy="71" r="4.5" fill="#fff"/><rect x="470" y="88" width="40" height="32" rx="8" fill="#FFFDF6" stroke="#22303A" stroke-width="1.5"/><path d="M458 90 C458 56, 522 56, 522 90 Z" fill="#A78BFA" stroke="#22303A" stroke-width="1.5"/><circle cx="476" cy="74" r="4.5" fill="#fff"/><circle cx="494" cy="67" r="5" fill="#fff"/><rect x="232" y="96" width="30" height="24" rx="6" fill="#FFFDF6" stroke="#22303A" stroke-width="1.3"/><path d="M222 98 C222 72, 272 72, 272 98 Z" fill="#F6C945" stroke="#22303A" stroke-width="1.3"/><circle cx="290" cy="40" r="3" fill="#F6C945" class="glow-soft"/><circle cx="365" cy="30" r="3.5" fill="#F6C945" class="glow-soft"/><circle cx="545" cy="42" r="3" fill="#F6C945" class="glow-soft"/></svg>`;
+  },
+
+  crystal(color, on, size = 32) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 33,15 27,37 13,37 7,15" fill="${on ? color : "#D6D8DC"}" stroke="#22303A" stroke-width="1.5"/><polygon points="20,3 27,15 20,37 13,15" fill="#FFFFFF66"/>${on ? `<circle cx="20" cy="13" r="2.2" fill="#FFF"/>` : ""}</svg>`;
+  },
+
+  mushroomGroups(groups, per, hlLast = false) {
+    const g = Math.min(groups, 10), p = Math.min(per, 10);
+    let html = `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">`;
+    for (let i = 0; i < g; i++) {
+      const last = hlLast && i === g - 1, cap = last ? "#E05252" : "#3B82F6";
+      let icons = "";
+      for (let j = 0; j < p; j++) icons += `<svg width="18" height="20" viewBox="0 0 24 26" aria-hidden="true"><rect x="9" y="13" width="6" height="10" rx="2" fill="#FFFDF6" stroke="#22303A" stroke-width="1.2"/><path d="M3 14 C3 4, 21 4, 21 14 Z" fill="${cap}" stroke="#22303A" stroke-width="1.2"/><circle cx="9" cy="9" r="1.5" fill="#FFF"/><circle cx="15" cy="9" r="1.5" fill="#FFF"/></svg>`;
+      html += `<div style="border:${last ? "2.5px solid #E05252" : "2px solid #5BB5E8"};background:${last ? "#FFF0F0" : "#F2F9FF"};border-radius:12px;padding:6px 8px;text-align:center"><div style="display:flex;gap:2px;justify-content:center;flex-wrap:wrap;max-width:110px">${icons}</div><div style="font-size:.72em;font-weight:800;color:${last ? "#B83737" : "#1D4ED8"}">Gruppo ${i + 1} (${p})</div></div>`;
+    }
+    return html + `</div>`;
+  },
+
+  array(rows, cols, hlLastRow = false, gap = 22) {
+    const r = Math.min(rows, 10), c = Math.min(cols, 10), rad = gap * .32;
+    const w = c * gap + 16, h = r * gap + 16;
+    let dots = "";
+    for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) dots += `<circle cx="${16 + j * gap - gap / 2 + 8}" cy="${16 + i * gap - gap / 2 + 8}" r="${rad}" fill="${hlLastRow && i === r - 1 ? "#E05252" : "#3B82F6"}" stroke="#22303A" stroke-width="1"/>`;
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="max-width:100%;height:auto" aria-hidden="true">${dots}</svg>`;
+  },
+
+  numberLine(step, jumps) {
+    const maxVal = Math.max(10, step * jumps), w = 620, h = 84, pad = 24, usable = w - pad * 2;
+    const toX = v => pad + (v / maxVal) * usable;
+    let arcs = "";
+    for (let k = 0; k < jumps; k++) {
+      const x1 = toX(k * step), x2 = toX((k + 1) * step), xm = (x1 + x2) / 2;
+      arcs += `<path d="M ${x1} 52 Q ${xm} 12 ${x2} 52" fill="none" stroke="#E05252" stroke-width="2.2"/><circle cx="${x2}" cy="52" r="3.5" fill="#2E7D5B"/><text x="${x2}" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#22303A">${(k + 1) * step}</text>`;
+    }
+    return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:620px" aria-hidden="true"><line x1="${pad}" y1="52" x2="${w - pad}" y2="52" stroke="#22303A" stroke-width="2"/><text x="${pad}" y="72" text-anchor="middle" font-size="11" font-weight="800">0</text>${arcs}</svg>`;
+  },
+
+  /* Oggetti disposti in righe da 5 per favorire il conteggio */
+  objects(n, emo, size = 34) {
+    const rows = [];
+    for (let i = 0; i < n; i += 5) rows.push(`<div class="obj-row">${Array(Math.min(5, n - i)).fill(`<span style="font-size:${size}px;line-height:1.15">${emo}</span>`).join("")}</div>`);
+    return `<div class="obj-wrap" aria-hidden="true">${rows.join("")}</div>`;
+  },
+
+  /* Pallini del dado (1-6) o cornice del dieci (7-10) */
+  dots(n, size = 96) {
+    if (n <= 6) {
+      const P = { 1:[[50,50]], 2:[[28,28],[72,72]], 3:[[26,26],[50,50],[74,74]], 4:[[28,28],[72,28],[28,72],[72,72]], 5:[[26,26],[74,26],[50,50],[26,74],[74,74]], 6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]] };
+      return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="18" fill="#fff" stroke="#22303A" stroke-width="3"/>${P[n].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#22303A"/>`).join("")}</svg>`;
+    }
+    let cells = "";
+    for (let i = 0; i < 10; i++) {
+      const x = 8 + (i % 5) * 30, y = 6 + Math.floor(i / 5) * 32;
+      cells += `<rect x="${x}" y="${y}" width="28" height="30" rx="4" fill="#fff" stroke="#22303A" stroke-width="2"/>`;
+      if (i < n) cells += `<circle cx="${x + 14}" cy="${y + 15}" r="9" fill="#E05252"/>`;
+    }
+    return `<svg width="${Math.round(size * 1.6)}" height="${Math.round(size * .74)}" viewBox="0 0 166 76" aria-hidden="true">${cells}</svg>`;
+  },
+
+  numBig(n, size) { return `<span class="num-big"${size ? ` style="font-size:${size}"` : ""}>${n}</span>`; }
+};
+
+/* ======================= 4. AUDIO E VOCE ======================= */
+const AudioEngine = {
+  ctx: null,
+  beep(freq = 523, dur = 0.14) {
+    if (!Store.state.settings.sound) return;
+    try {
+      if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.07, this.ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+      o.connect(g); g.connect(this.ctx.destination); o.start(); o.stop(this.ctx.currentTime + dur);
+    } catch (e) {}
+  },
+  success() { this.beep(523, .12); setTimeout(() => this.beep(659, .18), 110); },
+  gentle() { this.beep(392, .15); },
+  speak(text, manual = false) {
+    if (!manual && !Store.state.settings.tts) return;
+    if (!("speechSynthesis" in window)) { if (manual) App.toast("La lettura vocale non è disponibile su questo browser."); return; }
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "it-IT"; u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  },
+  stop() { try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {} }
+};
+
+/* ======================= 5. SALVATAGGIO (solo su questo dispositivo, nessun dato personale) ======================= */
+const Store = {
+  KEY: "tabellandia_bosco_classe_v1",
+  state: null,
+  defaults() {
+    return {
+      letterOpen: true,
+      avatar: { hatColor:"#E05252", skin:"#F9D9B9", accessory:"star", braids:false },
+      house: { capColor:"#E05252", decor:"none" },
+      garden: [ { id:"seed_flower", x:22, y:74, emoji:"🌸" }, { id:"animal_butterfly", x:76, y:34, emoji:"🦋" } ],
+      stars:0, coins:25, seeds:2, crystals:[], badges:[], facts:{}, acts:{},
+      lastActivity:null, dailyDoneDate:null, bestChallenge:0,
+      settings: { highReadability:false, textSize:"normal", tts:false, sound:true, anim:true, lowStim:false, sessionLength:6, choices:3, numMax:10, errorless:false }
+    };
+  },
+  load() {
+    const d = this.defaults();
+    try {
+      const raw = localStorage.getItem(this.KEY);
+      if (raw) {
+        const s = JSON.parse(raw);
+        this.state = Object.assign(d, s);
+        this.state.settings = Object.assign(this.defaults().settings, s.settings || {});
+        return;
+      }
+    } catch (e) {}
+    this.state = d;
+  },
+  save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.state)); } catch (e) {} },
+  reset() { this.state = this.defaults(); this.save(); }
+};
+
+/* ======================= 6. MOTORE MATEMATICO ======================= */
+const MathEngine = {
+  key(a, b) { return `${a}_${b}`; },
+  generateOptions(a, b) {
+    const c = a * b, set = new Set([c]);
+    for (const d of [a, -a, b, -b, 1, -1, 2, -2, 10, -10]) { const v = c + d; if (v > 0) set.add(v); if (set.size >= 4) break; }
+    let f = 1; while (set.size < 4) { set.add(c + f); f++; }
+    return shuffle([...set].slice(0, 4));
+  },
+  analyzeError(a, b, given) {
+    const c = a * b, n = Number(given), t = TERRITORIES.find(x => x.id === a) || TERRITORIES[0];
+    const hint = `Trucco di ${t.guide}: ${t.strategy}`;
+    if (a > 1 && n === (a - 1) * b) return { text:`Hai scelto ${n}, che corrisponde a ${a - 1} gruppi da ${b} (${a - 1} × ${b} = ${n}). Per trovare ${a} × ${b} aggiungiamo ancora un gruppo da ${b}: ${n} + ${b} = ${c}!`, hint, hlLast:true };
+    if (n === (a + 1) * b) return { text:`Hai scelto ${n}, che corrisponde a ${a + 1} gruppi da ${b}. Qui c'è un gruppo in meno: ${n} − ${b} = ${c}!`, hint, hlLast:false };
+    if (b > 1 && n === a * (b - 1)) return { text:`Hai scelto ${n}, che è ${a} × ${b - 1}. Aggiungendo un gruppo da ${a} arriviamo a ${n} + ${a} = ${c}!`, hint, hlLast:true };
+    return { text:`Guarda i ${a} gruppi da ${b} funghetti qui sotto: contandoli insieme o usando la strategia del bosco scopriamo che ${a} × ${b} = ${c}.`, hint:`Strategia di ${t.guide}: ${t.strategy}`, hlLast:false };
+  },
+  recordAttempt(a, b, ok, support) {
+    const p = Store.state, k = this.key(a, b), now = Date.now();
+    if (!p.facts[k]) p.facts[k] = { attempts:0, correct:0, autonomousCorrect:0, wrong:0, withSupport:0, level:1, nextReview:now, lastDate:now };
+    const f = p.facts[k];
+    f.attempts++; f.lastDate = now; if (support) f.withSupport++;
+    if (ok) {
+      f.correct++;
+      if (!support) {
+        f.autonomousCorrect++;
+        if (f.autonomousCorrect >= 3 && f.level >= 3) f.level = 4;
+        else if (f.autonomousCorrect >= 2) f.level = Math.max(f.level, 3);
+        else f.level = Math.max(f.level, 2);
+      } else f.level = Math.max(f.level, 2);
+      f.nextReview = now + (f.level === 4 ? 7 : f.level === 3 ? 3 : 1) * 86400000;
+    } else {
+      f.wrong++; f.autonomousCorrect = Math.max(0, f.autonomousCorrect - 1); f.level = 1; f.nextReview = now;
+    }
+    Store.save();
+  },
+  adaptiveFacts(count) {
+    const p = Store.state, now = Date.now(), pool = [];
+    for (let a = 1; a <= 10; a++) for (let b = 1; b <= 10; b++) {
+      const f = p.facts[this.key(a, b)];
+      const pr = !f ? 60 : (5 - f.level) * 28 + f.wrong * 18 + (f.nextReview <= now ? 35 : 0);
+      pool.push({ a, b, pr: pr + Math.random() * 14 });
+    }
+    return pool.sort((x, y) => y.pr - x.pr).slice(0, count);
+  },
+  errorFacts(count) {
+    return Object.entries(Store.state.facts)
+      .filter(([, f]) => f.wrong > 0 && f.level < 4)
+      .sort((x, y) => x[1].level - y[1].level || y[1].wrong - x[1].wrong)
+      .slice(0, count).map(([k]) => { const [a, b] = k.split("_").map(Number); return { a, b }; });
+  },
+  recommendedTable() {
+    for (const t of TERRITORIES) if (!Store.state.crystals.includes(t.id)) return t.id;
+    return rnd(2, 9);
+  }
+};
+
+/* ======================= 7. APPLICAZIONE ======================= */
+const App = {
+  session: null, assoc: null, kp: null, kpVal: "", _sp: [],
+
+  init() {
+    Store.load();
+    this.applyAccessibility();
+    this.updateTopBar();
+    document.addEventListener("keydown", e => this.onKey(e));
+    this.navigate("home");
+  },
+
+  /* testo da leggere ad alta voce: evita problemi di virgolette negli attributi */
+  sp(text) { this._sp.push(text); return `App.say(${this._sp.length - 1})`; },
+  say(i) { AudioEngine.speak(this._sp[i], true); },
+
+  applyAccessibility() {
+    const s = Store.state.settings, b = document.body.classList;
+    b.toggle("high-readability", !!s.highReadability);
+    b.toggle("text-lg", s.textSize === "lg"); b.toggle("text-xl", s.textSize === "xl");
+    b.toggle("no-anim", !s.anim); b.toggle("low-stim", !!s.lowStim);
+  },
+
+  updateTopBar() {
+    const p = Store.state;
+    document.getElementById("top-avatar").innerHTML = SVGArt.avatar(p.avatar, 44);
+    document.getElementById("stat-crystals").textContent = p.crystals.length;
+    document.getElementById("stat-stars").textContent = p.stars;
+    document.getElementById("stat-coins").textContent = p.coins;
+    document.getElementById("stat-seeds").textContent = p.seeds;
+  },
+
+  toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg; el.classList.remove("hidden");
+    clearTimeout(this._tt); this._tt = setTimeout(() => el.classList.add("hidden"), 3400);
+  },
+
+  root() { return document.getElementById("view-root"); },
+
+  navigate(view, params = {}) {
+    AudioEngine.stop();
+    this._sp = []; this.kp = null; this.kpVal = "";
+    document.body.classList.toggle("exercise-active", ["play", "assoc", "num"].includes(view));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    const r = this.root();
+    if (view === "home") this.renderHome(r, params);
+    else if (view === "map") this.renderMap(r);
+    else if (view === "train") this.renderTrain(r, params.table);
+    else if (view === "pick") this.renderPick(r, params.mode);
+    else if (view === "gym") this.renderGym(r);
+    else if (view === "book") this.renderBookView(r);
+    else if (view === "collection") this.renderCollection(r);
+    else if (view === "progress") this.renderProgress(r);
+    else if (view === "genitori") this.renderParents(r);
+    else if (view === "play") this.startSession(params);
+    else if (view === "assoc") this.startAssoc(params.kind, params.id, params);
+    else if (view === "num") this.startNumSpecial(params.id, params);
+  },
+
+  setLast(view, params, label) { Store.state.lastActivity = { view, params, label }; Store.save(); },
+  resumeLast() { const l = Store.state.lastActivity; if (l) this.navigate(l.view, l.params); },
+
+  pageHead(title, back = "home") {
+    return `<div class="page-head"><h2>${title}</h2><button class="btn btn-sm" onclick="App.navigate('${back}')">${back === "home" ? "🏠 Home" : "⬅️ Indietro"}</button></div>`;
+  },
+
+  /* -------------------- SCHERMATA INIZIALE -------------------- */
+  renderHome(root, params = {}) {
+    const p = Store.state;
+    const dailyDone = p.dailyDoneDate === todayStr();
+    const rec = TERRITORIES.find(x => x.id === MathEngine.recommendedTable());
+    const letterText = WELCOME_LETTER.join(" ");
+    const actsDone = id => p.acts[id] && p.acts[id].done;
+
+    const tile = (onclick, icon, title, desc, color, bg, extra = "") =>
+      `<button class="home-tile" style="border-color:${color};background:${bg || "#fff"}" onclick="${onclick}">${extra}<span class="tile-illus">${icon}</span><span class="tile-title">${title}</span><span class="tile-desc">${desc}</span></button>`;
+    const head = (id, icon, bg, title, sub) =>
+      `<div class="section-head" id="${id}"><span class="sh-icon" style="background:${bg}">${icon}</span><div><h2>${title}</h2><p>${sub}</p></div></div>`;
+
+    root.innerHTML = `
+      <section class="hero-banner">
+        <h1 class="hero-title">🍄 ${APP_META.title} 🍄</h1>
+        <p class="hero-sub">${APP_META.subtitle}</p>
+        <div class="author-badge">👩‍🏫 ${APP_META.author}</div>
+        <div class="affection-line">${APP_META.signature}</div>
+        <div class="hero-scene-wrap">${SVGArt.villageScene()}</div>
+        <div class="card-soft" style="display:inline-flex;align-items:center;gap:12px;margin:0 auto 12px;background:#FFFDF7;border-color:var(--forest)">
+          ${SVGArt.avatar(p.avatar, 54)}
+          <div style="text-align:left">
+            <div style="font-weight:800;font-size:1.05em;color:var(--forest-dark)">Ciao! Il bosco ti aspettava!</div>
+            <div style="font-size:.84em;color:var(--text-muted)">Hai recuperato <strong>${p.crystals.length} su 10</strong> cristalli magici.</div>
+          </div>
+          ${SVGArt.mushroomHouse(p.house, 50)}
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          ${p.lastActivity ? `<button class="btn btn-forest" onclick="App.resumeLast()">▶️ Riprendi: ${p.lastActivity.label}</button>` : `<button class="btn btn-forest" onclick="App.navigate('map')">🗺️ Esplora il Bosco Magico!</button>`}
+          <button class="btn btn-pink" onclick="App.navigate('genitori')">👨‍👩‍👧 Messaggio per mamma e papà</button>
+          <button class="btn btn-yellow" onclick="App.toggleLetter()">📜 ${p.letterOpen ? "Chiudi la lettera" : "Apri la lettera della maestra Anna"}</button>
+        </div>
+      </section>
+
+      ${p.letterOpen ? `
+      <section class="letter-wrap" id="sec-letter">
+        <div class="parchment-box">
+          <div class="letter-cols">
+            <div class="parchment-text">
+              <p style="color:var(--forest-dark);font-weight:800;font-size:1.1em">✉️ La lettera della maestra Anna</p>
+              ${WELCOME_LETTER.map((par, i) => i === 0 || i >= 9 ? `<p><strong>${par}</strong></p>` : `<p>${par}</p>`).join("")}
+              <p style="font-style:italic;color:var(--red-dark);font-weight:700">${APP_META.signature}</p>
+              <button class="btn btn-yellow" onclick="${this.sp(letterText)}">🔊 Ascolta la lettera</button>
+            </div>
+            <div>
+              <div class="card-soft" style="background:#FFFDF7;border-color:#E6C78B">
+                <p style="margin:0 0 10px;font-weight:800;color:var(--forest-dark)">🧭 Come si gioca nel bosco</p>
+                ${HOW_TO.map(h => `<p style="margin:0 0 9px;font-size:.92em"><span style="font-size:1.2em">${h[0]}</span> <strong>${h[1]}</strong>: ${h[2]}</p>`).join("")}
+                <p style="margin:6px 0 0;font-size:.85em;color:var(--text-muted)">⚙️ Nelle impostazioni puoi ingrandire il testo, attivare la lettura ad alta voce, scegliere quante risposte vedere e attivare l'aiuto facilitato.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>` : ""}
+
+      ${!dailyDone ? `
+        <div class="daily-banner">
+          <div><strong>🌟 Missione del giorno:</strong> aiuta <strong>${rec.guide}</strong> in <em>${rec.name}</em> con 5 esercizi sulla tabellina del ${rec.id}!</div>
+          <button class="btn btn-yellow btn-sm" onclick="App.navigate('play',{mode:'scegli',table:${rec.id},count:5,isDaily:true})">Gioca ora</button>
+        </div>` : `<div class="daily-banner" style="background:#E6F6EE;border-color:var(--forest)"><span>✅ Hai completato la Missione del Bosco di oggi! Che grande impegno!</span></div>`}
+
+      ${head("sec-tab", "🍄", "#FDECEC", "Le tabelline del bosco", "Esplora i 10 territori e recupera i cristalli magici")}
+      <div class="home-grid g4">
+        ${tile("App.navigate('map')", "🗺️", "Inizia l'avventura", "La mappa dei 10 territori", "var(--forest)")}
+        ${tile("App.navigate('train')", "🎮", "Giochi delle tabelline", "Funghetti, lucciole, pozioni…", "var(--blue)")}
+        ${tile("App.navigate('gym')", "💪", "La palestra della memoria", "Ripasso su misura per te", "var(--lilac)")}
+        ${tile("App.navigate('book')", "📖", "Il libro magico", "Tavola pitagorica, schieramenti, strategie", "var(--yellow)")}
+      </div>
+
+      ${head("sec-memo", "🧠", "#F4F0FF", "Memorizza le tabelline", "Carte, completamenti, ascolto e ripasso degli errori")}
+      <div class="home-grid">
+        ${MEMO_MODES.map(m => tile(m.id === "errori" ? "App.navigate('play',{mode:'errori'})" : `App.navigate('pick',{mode:'${m.id}'})`, m.icon, m.name, m.desc, m.color, m.bg)).join("")}
+      </div>
+
+      ${head("sec-assoc", "🌈", "#FFF3F8", "Attività di associazione", "Osserva il modello e trova quello uguale")}
+      <div class="home-grid">
+        ${VISUAL_ACTIVITIES.map(a => tile(`App.navigate('assoc',{kind:'visual',id:'${a.id}'})`, SVGArt.visualIcon(a.id, 54), a.name, a.desc, a.color, a.bg, actsDone("v_" + a.id) ? `<span class="done-tag">✓ Fatto</span>` : "")).join("")}
+      </div>
+
+      ${head("sec-num", "🔢", "#E1F2FD", "Numeri e quantità fino a 10", "Contare, abbinare numeri e quantità, mettere in ordine")}
+      <div class="home-grid">
+        ${NUMBER_ACTIVITIES.map(a => tile(["conto", "costruisci", "treno"].includes(a.id) ? `App.navigate('num',{id:'${a.id}'})` : `App.navigate('assoc',{kind:'num',id:'${a.id}'})`, a.icon, a.name, a.desc, a.color, a.bg, actsDone("n_" + a.id) ? `<span class="done-tag">✓ Fatto</span>` : "")).join("")}
+      </div>
+
+      ${head("sec-me", "🏡", "#E6F6EE", "Il mio angolo", "Il tuo personaggio, i premi e i progressi")}
+      <div class="home-grid">
+        ${tile("App.navigate('collection')", SVGArt.mushroomHouse(p.house, 54), "Casetta e giardino", "Personaggio, semi magici e animaletti", "var(--red)")}
+        ${tile("App.navigate('progress')", "📜", "Progressi e diploma", "Cristalli, medaglie e attestato", "var(--pink)")}
+        ${tile("App.openSettings()", "⚙️", "Impostazioni", "Testo grande, voce, aiuti facilitati", "var(--turq)")}
+        ${tile("App.navigate('genitori')", "👨‍👩‍👧", "Messaggio per mamma e papà", "La guida all'app per le famiglie", "var(--red)", "#FFF6F6")}
+      </div>
+    `;
+    if (params.anchor) setTimeout(() => { const el = document.getElementById(params.anchor); if (el) el.scrollIntoView({ behavior:"smooth", block:"start" }); }, 60);
+  },
+
+  toggleLetter() {
+    Store.state.letterOpen = !Store.state.letterOpen; Store.save();
+    this.renderHome(this.root(), Store.state.letterOpen ? { anchor:"sec-letter" } : {});
+  },
+
+  /* -------------------- MAPPA -------------------- */
+  renderMap(root) {
+    const p = Store.state, rec = MathEngine.recommendedTable();
+    const coords = [ {id:1,x:75,y:245,icon:"🍄"}, {id:2,x:185,y:215,icon:"🌉"}, {id:3,x:295,y:245,icon:"🦋"}, {id:4,x:410,y:210,icon:"🌳"}, {id:5,x:525,y:240,icon:"⭐"}, {id:6,x:605,y:155,icon:"💎"}, {id:7,x:485,y:115,icon:"🏮"}, {id:8,x:350,y:125,icon:"🪷"}, {id:9,x:215,y:95,icon:"✨"}, {id:10,x:100,y:65,icon:"👑"} ];
+    const pathD = coords.map((pt, i) => `${i ? "L" : "M"} ${pt.x} ${pt.y}`).join(" ");
+    root.innerHTML = `
+      ${this.pageHead("🗺️ La mappa del Bosco Magico")}
+      <p style="margin-top:0;color:var(--text-muted)">Tocca un territorio sulla mappa o scegli una scheda qui sotto! Il cerchio dorato indica la prossima tappa consigliata.</p>
+      <div class="illustrated-map-box">
+        <svg viewBox="0 0 680 300" width="100%" style="min-width:560px;display:block" role="img" aria-label="Mappa dei 10 territori di Tabellandia">
+          <rect width="680" height="300" rx="18" fill="#DDF3E6"/>
+          <ellipse cx="350" cy="128" rx="68" ry="30" fill="#B6E3FA" stroke="#5BB5E8" stroke-width="2"/>
+          <path d="M180 185 Q195 235 175 295" stroke="#5BB5E8" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <text x="35" y="160" font-size="24">🌲</text><text x="625" y="255" font-size="24">🌲</text><text x="260" y="65" font-size="20">🦋</text><text x="555" y="75" font-size="20">🐿️</text><text x="130" y="155" font-size="20">🦔</text>
+          <path d="${pathD}" stroke="#E6C78B" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="${pathD}" stroke="#B88B4A" stroke-width="3" stroke-dasharray="7 7" fill="none" stroke-linecap="round"/>
+          ${coords.map(pt => { const t = TERRITORIES.find(x => x.id === pt.id); return `<g class="map-node" onclick="App.selectMapTerritory(${pt.id})">${pt.id === rec ? `<circle cx="${pt.x}" cy="${pt.y}" r="31" fill="none" stroke="#F6C945" stroke-width="5"/>` : ""}<circle cx="${pt.x}" cy="${pt.y}" r="25" fill="${t.color}" stroke="#fff" stroke-width="3"/><text x="${pt.x}" y="${pt.y - 3}" text-anchor="middle" font-size="14">${pt.icon}</text><text x="${pt.x}" y="${pt.y + 14}" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">×${pt.id}</text>${p.crystals.includes(pt.id) ? `<text x="${pt.x + 18}" y="${pt.y - 14}" font-size="14">💎</text>` : ""}</g>`; }).join("")}
+        </svg>
+      </div>
+      <div class="map-grid">
+        ${TERRITORIES.map(t => `
+          <div id="terr-card-${t.id}" class="territory-card ${t.id === rec ? "recommended" : ""}" style="border-color:${t.color}">
+            <div class="territory-header">
+              <div class="territory-num" style="background:${t.color}">×${t.id}</div>
+              <div style="flex:1"><div style="font-weight:800">${t.name}</div><div style="font-size:.83em;color:var(--text-muted)">${t.guide} (${t.role})</div></div>
+              ${SVGArt.crystal(t.color, p.crystals.includes(t.id), 30)}
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">${SVGArt.character(t.id, 54)}<div style="font-size:.84em;color:var(--text-muted)">${t.strategy}</div></div>
+            <div style="display:flex;gap:8px;margin-top:auto">
+              <button class="btn btn-sm btn-sky" style="flex:1" onclick="App.navigate('play',{mode:'esplora',table:${t.id}})">🔍 Esplora</button>
+              <button class="btn btn-sm btn-forest" style="flex:1" onclick="App.navigate('train',{table:${t.id}})">🎮 Missioni</button>
+            </div>
+          </div>`).join("")}
+      </div>`;
+  },
+  selectMapTerritory(id) {
+    const c = document.getElementById(`terr-card-${id}`);
+    if (c) { c.scrollIntoView({ behavior:"smooth", block:"center" }); c.style.boxShadow = "0 0 0 4px var(--blue)"; setTimeout(() => { c.style.boxShadow = ""; }, 1600); }
+  },
+
+  /* -------------------- GIOCHI DELLE TABELLINE -------------------- */
+  renderTrain(root, sel = 2) {
+    const t = TERRITORIES.find(x => x.id === sel) || TERRITORIES[1];
+    root.innerHTML = `
+      ${this.pageHead("🎮 Giochi delle tabelline")}
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:8px">1. Scegli la tabellina:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+          ${TERRITORIES.map(x => `<button class="btn btn-sm ${x.id === t.id ? "btn-forest" : ""}" onclick="App.renderTrain(App.root(), ${x.id})">× ${x.id}</button>`).join("")}
+        </div>
+        <div class="card-soft" style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          ${SVGArt.character(t.id, 60)}
+          <div><strong>${t.guide} – ${t.name}:</strong><br/><span style="font-size:.9em">${t.intro}</span> <button class="btn btn-sm" onclick="${this.sp(t.intro)}">🔊</button></div>
+        </div>
+        <div style="font-weight:800;margin-bottom:10px">2. Scegli l'avventura:</div>
+        <div class="home-grid">
+          ${GAME_MODES.map(m => `<button class="home-tile" style="min-height:118px" onclick="App.navigate('play',{mode:'${m.id}',table:${t.id}})"><span class="tile-icon">${m.icon}</span><span class="tile-title">${m.name}</span><span class="tile-desc">${m.desc}</span></button>`).join("")}
+          ${MEMO_MODES.filter(m => m.id !== "errori").map(m => `<button class="home-tile" style="min-height:118px;border-color:${m.color};background:${m.bg}" onclick="App.navigate('play',{mode:'${m.id}',table:${t.id}})"><span class="tile-icon">${m.icon}</span><span class="tile-title">${m.name}</span><span class="tile-desc">${m.desc}</span></button>`).join("")}
+        </div>
+      </div>`;
+  },
+
+  renderPick(root, mode) {
+    const m = MEMO_MODES.find(x => x.id === mode) || MEMO_MODES[0];
+    root.innerHTML = `
+      ${this.pageHead(`${m.icon} ${m.name}`)}
+      <div class="card" style="text-align:center">
+        <p style="margin-top:0;font-size:1.05em">${m.desc}. <strong>Quale tabellina vuoi allenare?</strong></p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px">
+          ${TERRITORIES.map(t => `<button class="btn" style="flex-direction:column;border-color:${t.color};min-height:110px" onclick="App.navigate('play',{mode:'${m.id}',table:${t.id}})">${SVGArt.crystal(t.color, Store.state.crystals.includes(t.id), 30)}<span style="font-size:1.4em">× ${t.id}</span></button>`).join("")}
+        </div>
+      </div>`;
+  },
+
+  renderGym(root) {
+    root.innerHTML = `
+      ${this.pageHead("💪 La palestra della memoria")}
+      <div class="card" style="text-align:center">
+        ${SVGArt.character(7, 76)}
+        <h3 style="margin:8px 0">Allenamento su misura per te!</h3>
+        <p style="color:var(--text-muted)">Lo Gnomo Curioso ripropone le moltiplicazioni più difficili e quelle che stai consolidando, mescolando tutte le tabelline.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+          <button class="btn btn-forest" onclick="App.navigate('play',{mode:'caccia',count:5})">⚡ 5 esercizi</button>
+          <button class="btn btn-blue" onclick="App.navigate('play',{mode:'caccia',count:10})">🌟 10 esercizi</button>
+          <button class="btn btn-lilac" onclick="App.navigate('play',{mode:'caccia',count:15})">🏆 15 esercizi</button>
+          <button class="btn btn-yellow" onclick="App.navigate('play',{mode:'sfida',count:10})">🥇 Sfida con te stesso (record: ${Store.state.bestChallenge})</button>
+        </div>
+      </div>`;
+  },
+
+  /* -------------------- MOTORE SESSIONI TABELLINE -------------------- */
+  startSession(params) {
+    const p = Store.state, mode = params.mode || "scegli", table = params.table || null;
+    const count = params.count || p.settings.sessionLength || 6;
+    const allModes = [...GAME_MODES, ...MEMO_MODES, { id:"caccia", name:"Palestra della memoria" }, { id:"sfida", name:"Sfida con te stesso" }];
+    const mName = (allModes.find(m => m.id === mode) || {}).name || mode;
+    this.setLast("play", { mode, table, count }, table ? `${mName} (× ${table})` : mName);
+
+    if (mode === "esplora") return this.renderExplore(table || 2);
+    if (mode === "memory") return this.renderMemory(table || 2);
+    if (mode === "ponte") return this.renderBridge(table || 2);
+    if (mode === "ricostruisci") return this.renderRebuild(table || 2);
+    if (mode === "carte") return this.startCards(table || 2);
+    if (mode === "completa") return this.startComplete(table || 2);
+    if (mode === "canta") return this.startSing(table || 2);
+
+    let queue;
+    if (mode === "caccia" || mode === "sfida") queue = MathEngine.adaptiveFacts(count).map(f => ({ a:f.a, b:f.b }));
+    else if (mode === "errori") {
+      queue = MathEngine.errorFacts(count);
+      if (!queue.length) {
+        this.root().innerHTML = `<div class="card" style="text-align:center">${SVGArt.character(1, 84)}<h2>🌟 Non ci sono errori da ripassare!</h2><p>Quando sbaglierai una moltiplicazione, la ritroverai qui per esercitarti di nuovo. Intanto puoi allenarti nella palestra della memoria.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn btn-forest" onclick="App.navigate('gym')">💪 Palestra della memoria</button><button class="btn" onclick="App.navigate('home',{anchor:'sec-memo'})">🏠 Home</button></div></div>`;
+        return;
+      }
+    } else {
+      let bs = shuffle([1,2,3,4,5,6,7,8,9,10]);
+      if (mode === "specchio") bs = bs.filter(b => b !== table).concat(bs.includes(table) ? [table] : []);
+      queue = bs.slice(0, count).map(b => ({ a:table, b }));
+    }
+    const tableModes = ["scegli", "pozione", "lucciole", "detective", "specchio"];
+    this.session = { mode, table: tableModes.includes(mode) ? table : null, queue, index:0, correctCount:0, wrongCount:0, correctedCount:0, usedSupport:false, retry:false, isDaily:!!params.isDaily };
+    this.renderQuestion();
+  },
+
+  keypadHTML() {
+    return `<div class="keypad-display" id="kp-disp">?</div>
+      <div class="keypad-grid">
+        ${[1,2,3,4,5,6,7,8,9].map(n => `<button class="key-btn" onclick="App.kpTap('${n}')">${n}</button>`).join("")}
+        <button class="key-btn" style="background:#FDECEC" onclick="App.kpClear()" aria-label="Cancella">⌫</button>
+        <button class="key-btn" onclick="App.kpTap('0')">0</button>
+        <button class="key-btn" style="background:var(--forest);color:#fff" onclick="App.kpSubmit()" aria-label="Conferma">✓</button>
+      </div>`;
+  },
+  kpTap(d) { if (this.kpVal.length < 3) { this.kpVal += d; this.kpShow(); } },
+  kpClear() { this.kpVal = this.kpVal.slice(0, -1); this.kpShow(); },
+  kpShow() { const el = document.getElementById("kp-disp"); if (el) el.textContent = this.kpVal || "?"; },
+  kpSubmit() { if (!this.kpVal || !this.kp) return; const v = Number(this.kpVal); this.kp(v); },
+  onKey(e) {
+    if (!this.kp || !document.getElementById("kp-disp")) return;
+    if (/^[0-9]$/.test(e.key)) { this.kpTap(e.key); e.preventDefault(); }
+    else if (e.key === "Backspace") { this.kpClear(); e.preventDefault(); }
+    else if (e.key === "Enter") { this.kpSubmit(); e.preventDefault(); }
+  },
+
+  exTop(label, pct, table, exit) {
+    return `<div class="exercise-topbar">
+      <div style="font-weight:800">${label}</div>
+      ${pct === null ? "" : `<div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>`}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${table ? `<button class="btn btn-sm btn-yellow" onclick="App.openMagicBook(${table}, false)">📖 Libro magico</button>` : ""}
+        <button class="btn btn-sm" onclick="${exit}">⏸️ Esci</button>
+      </div>
+    </div>`;
+  },
+
+  renderQuestion() {
+    const s = this.session;
+    if (s.index >= s.queue.length) return this.renderSessionSummary();
+    const q = s.queue[s.index], t = TERRITORIES.find(x => x.id === q.a) || TERRITORIES[0];
+    const pct = Math.round((s.index / s.queue.length) * 100);
+    let prompt = "", controls = "";
+    this.kp = null; this.kpVal = "";
+
+    if (s.mode === "detective") {
+      q.detRight = Math.random() >= 0.6;
+      q.detProp = q.detRight ? q.a * q.b : MathEngine.generateOptions(q.a, q.b).find(x => x !== q.a * q.b);
+    }
+
+    if (["scegli", "caccia", "sfida", "errori"].includes(s.mode)) {
+      const pre = { scegli:"🍄 ", caccia:"💎 ", sfida:"🌟 ", errori:"🔁 " }[s.mode];
+      prompt = `<div class="math-big">${q.a} × ${q.b} = ?</div>`;
+      controls = `<div class="options-grid">${MathEngine.generateOptions(q.a, q.b).map(v => `<button class="option-btn" onclick="App.submitAnswer(${v},false,this)">${pre}${v}</button>`).join("")}</div>`;
+    } else if (s.mode === "specchio") {
+      prompt = `<div style="font-weight:700;color:var(--turq-dark)">🪞 Tabellina a specchio: scambiando i numeri il risultato non cambia!</div>
+        <div style="font-size:1.3em;font-weight:800;margin:8px 0">Sai che ${q.b} × ${q.a} = ${q.a * q.b}</div>
+        <div class="visual-aid-box" style="display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap">
+          <div><div style="font-size:.8em;font-weight:800;color:var(--text-muted)">${q.b} righe da ${q.a}</div>${SVGArt.array(q.b, q.a, false, 16)}</div>
+          <div style="font-size:1.6em">🔄</div>
+          <div><div style="font-size:.8em;font-weight:800;color:var(--text-muted)">${q.a} righe da ${q.b}</div>${SVGArt.array(q.a, q.b, false, 16)}</div>
+        </div>
+        <div class="math-big">${q.a} × ${q.b} = ?</div>`;
+      controls = `<div class="options-grid">${MathEngine.generateOptions(q.a, q.b).map(v => `<button class="option-btn" onclick="App.submitAnswer(${v},false,this)">🪞 ${v}</button>`).join("")}</div>`;
+    } else if (s.mode === "pozione") {
+      const opts = [q.b]; while (opts.length < 4) { const r = rnd(1, 10); if (!opts.includes(r)) opts.push(r); }
+      prompt = `<div style="font-weight:700;color:var(--lilac-dark)">🧪 La pozione delle tabelline: scegli l'ingrediente mancante!</div><div class="math-big">${q.a} × ? = ${q.a * q.b}</div>`;
+      controls = `<div class="options-grid">${shuffle(opts).map(v => `<button class="option-btn" onclick="App.submitAnswer(${v},true,this)">🌿 ${v}</button>`).join("")}</div>`;
+    } else if (s.mode === "lucciole") {
+      prompt = `<div style="font-weight:700;color:var(--yellow-dark)">✨ Salva le lucciole! ${"✨".repeat(Math.min(s.correctCount, 8))}</div><div class="math-big">${q.a} × ${q.b} = ?</div>`;
+      controls = this.keypadHTML();
+      this.kp = v => this.submitAnswer(v);
+    } else if (s.mode === "detective") {
+      prompt = `<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px">${SVGArt.character(t.id, 54)}<strong>🕵️ ${t.guide} dice che</strong></div><div class="math-big">${q.a} × ${q.b} = ${q.detProp}</div><div>Ha ragione ${t.guide}?</div>`;
+      controls = `<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn btn-forest" onclick="App.answerDetective(true)">✅ Sì, è giusto!</button><button class="btn btn-yellow" onclick="App.answerDetective(false)">🕵️ No, c'è un errore!</button></div>`;
+    }
+
+    this.root().innerHTML = `
+      <div class="exercise-shell">
+        <div class="exercise-topbar">
+          <div style="font-weight:800">Domanda ${s.index + 1} di ${s.queue.length}</div>
+          <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-yellow" onclick="App.openMagicBook(${q.a}, true)">📖 Libro magico</button>
+            <button class="btn btn-sm" onclick="App.navigate('home')">⏸️ Esci</button>
+          </div>
+        </div>
+        ${q.note ? `<div style="text-align:center;font-size:.88em;color:var(--lilac-dark);font-weight:700;margin-bottom:8px">✨ Esercizio di consolidamento: ${q.note}</div>` : ""}
+        <div class="question-box">${prompt}<button class="btn btn-sm" style="margin-top:6px" onclick="${this.sp(`${q.a} per ${q.b}`)}">🔊 Leggi</button></div>
+        <div id="exercise-controls">${controls}</div>
+        <div id="exercise-feedback"></div>
+      </div>`;
+    AudioEngine.speak(`${q.a} per ${q.b}`);
+  },
+
+  answerDetective(saysRight) {
+    const q = this.session.queue[this.session.index];
+    if (saysRight === q.detRight) {
+      if (!q.detRight) {
+        document.getElementById("exercise-controls").innerHTML = `<p style="text-align:center;font-weight:700;color:var(--forest-dark)">Bravo detective! Qual è allora il risultato corretto?</p><div class="options-grid">${MathEngine.generateOptions(q.a, q.b).map(v => `<button class="option-btn" onclick="App.submitAnswer(${v},false,this)">🍄 ${v}</button>`).join("")}</div>`;
+      } else this.submitAnswer(q.a * q.b);
+    } else this.submitAnswer(q.detRight ? -1 : q.detProp);
+  },
+
+  submitAnswer(val, missingFactor = false, btn = null) {
+    const s = this.session, q = s.queue[s.index];
+    const expected = missingFactor ? q.b : q.a * q.b;
+    const givenProduct = missingFactor ? q.a * Number(val) : Number(val);
+    const ok = Number(val) === expected;
+    const fb = document.getElementById("exercise-feedback");
+
+    if (ok) {
+      AudioEngine.success();
+      MathEngine.recordAttempt(q.a, q.b, true, s.usedSupport);
+      if (s.retry) { s.correctedCount++; this.addBadge("detective"); } else s.correctCount++;
+      const f = Store.state.facts[MathEngine.key(q.a, q.b)];
+      const msg = s.retry ? "Hai corretto il tuo errore: questa è una grande conquista! 🌟" : pick(["Ottimo lavoro! Hai ragionato con calma e precisione!", "Bravissimo! Il bosco brilla per te!", "Esatto! Che bella risposta!", "Perfetto! Continua così!"]);
+      this.kp = null;
+      document.getElementById("exercise-controls").innerHTML = "";
+      fb.innerHTML = `<div class="feedback-panel"><div style="font-weight:800;font-size:1.1em;margin-bottom:6px">✅ ${q.a} × ${q.b} = ${q.a * q.b}</div><div>${msg}</div><div style="font-size:.84em;color:var(--forest-dark);font-weight:700;margin-top:6px">Livello su questa moltiplicazione: ${f ? MASTERY[f.level].text : "Sto scoprendo"}</div><button class="btn btn-forest" style="margin-top:12px" onclick="App.nextQuestion()">Avanti ➡️</button></div>`;
+      AudioEngine.speak(msg);
+    } else {
+      AudioEngine.gentle();
+      if (btn) { btn.classList.add("is-wrong"); btn.disabled = true; }
+      MathEngine.recordAttempt(q.a, q.b, false, s.usedSupport);
+      s.wrongCount++;
+      const firstMiss = !s.retry;
+      s.retry = true;
+      this.kpVal = ""; this.kpShow();
+      const an = MathEngine.analyzeError(q.a, q.b, givenProduct);
+      if (firstMiss && !q.note && s.queue.length < 22) {
+        const extra = [];
+        if (q.a > 1) extra.push({ a:q.a - 1, b:q.b, note:`un gruppo in meno (${q.a - 1} × ${q.b})` });
+        if (q.a < 10) extra.push({ a:q.a + 1, b:q.b, note:`un gruppo in più (${q.a + 1} × ${q.b})` });
+        if (q.a !== q.b) extra.push({ a:q.b, b:q.a, note:`proprietà commutativa (${q.b} × ${q.a})` });
+        s.queue.splice(s.index + 1, 0, ...extra.slice(0, 2));
+        s.queue.push({ a:q.a, b:q.b, note:`riproviamo ${q.a} × ${q.b} per fissarla nella memoria!` });
+      }
+      const enc = "Coraggio, non importa se hai sbagliato: ogni errore è un'occasione per imparare!";
+      fb.innerHTML = `<div class="feedback-panel guide"><div style="font-weight:800;font-size:1.05em;margin-bottom:6px">💛 ${enc}</div><p style="margin:6px 0">${an.text}</p><div class="card-soft" style="margin:8px 0;background:#FFFDF7"><strong>💡 Strategia:</strong> ${an.hint}</div><div class="visual-aid-box" style="text-align:center"><div style="font-size:.86em;color:var(--text-muted);margin-bottom:8px;font-weight:700">🍄 ${q.a} gruppi da ${q.b} funghetti</div>${SVGArt.mushroomGroups(q.a, q.b, an.hlLast)}</div><div style="font-weight:700;margin-top:8px">Ora riprova qui sopra! Puoi anche aprire 📖 il libro magico.</div></div>`;
+      AudioEngine.speak(`${enc} ${an.text}`);
+    }
+  },
+
+  nextQuestion() { const s = this.session; s.index++; s.usedSupport = false; s.retry = false; this.renderQuestion(); },
+
+  addBadge(id) { if (!Store.state.badges.includes(id)) { Store.state.badges.push(id); Store.save(); } },
+
+  rewardBox(stars, coins, seeds) {
+    return `<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:1.12em;font-weight:800"><span class="stat-badge">+${stars} ⭐ Stelle</span><span class="stat-badge">+${coins} 🪙 Monete</span><span class="stat-badge">+${seeds} 🌱 Semi magici</span></div><p style="font-size:.9em;color:var(--text-muted)">«Non importa essere i più veloci: ogni tentativo è un piccolo passo avanti nel nostro bosco magico.»</p>`;
+  },
+  give(stars, coins, seeds) { const p = Store.state; p.stars += stars; p.coins += coins; p.seeds += seeds; this.addBadge("explorer"); Store.save(); this.updateTopBar(); },
+
+  renderSessionSummary() {
+    document.body.classList.remove("exercise-active");
+    const s = this.session, p = Store.state;
+    const stars = Math.max(2, s.correctCount), coins = stars * 3 + s.correctedCount * 2, seeds = s.correctedCount > 0 || s.correctCount >= 4 ? 2 : 1;
+    let crystal = "";
+    if (s.table && !p.crystals.includes(s.table) && s.correctCount >= 3) {
+      p.crystals.push(s.table);
+      const t = TERRITORIES.find(x => x.id === s.table);
+      crystal = `<div class="card-soft" style="margin:12px 0;border-color:var(--yellow-dark);background:#FFF9E4">💎 <strong>HAI RECUPERATO IL CRISTALLO DI «${t.name.toUpperCase()}» (tabellina del ${s.table})!</strong></div>`;
+      if (s.table === 2) this.addBadge("double");
+      if (p.crystals.length >= 3) this.addBadge("crystals3");
+      if (p.crystals.length >= 10) this.addBadge("master");
+    }
+    if (s.isDaily) p.dailyDoneDate = todayStr();
+    if (s.mode === "sfida" && s.correctCount > p.bestChallenge) p.bestChallenge = s.correctCount;
+    if (["specchio", "errori"].includes(s.mode)) this.addBadge("memo");
+    this.give(stars, coins, seeds);
+    this.root().innerHTML = `
+      <div class="card" style="text-align:center">
+        ${SVGArt.avatar(p.avatar, 84)}
+        <h2>🎉 Complimenti! Missione completata!</h2>
+        <p>Hai risposto bene a <strong>${s.correctCount}</strong> domande${s.correctedCount ? ` e hai corretto <strong>${s.correctedCount}</strong> errori da vero esploratore` : ""}!</p>
+        ${s.mode === "sfida" ? `<p>🥇 Il tuo record nella sfida: <strong>${p.bestChallenge}</strong></p>` : ""}
+        ${crystal}
+        ${this.rewardBox(stars, coins, seeds)}
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+          <button class="btn btn-forest" onclick="App.navigate('play',${JSON.stringify({ mode:s.mode, table:s.table || undefined }).replace(/"/g, "'")})">🔄 Gioca ancora</button>
+          <button class="btn btn-blue" onclick="App.navigate('map')">🗺️ Mappa</button>
+          <button class="btn btn-pink" onclick="App.navigate('collection')">🌱 Il tuo giardino</button>
+          <button class="btn" onclick="App.navigate('home')">🏠 Home</button>
+        </div>
+      </div>`;
+  },
+
+  finishSpecial(table, msg, back = "train", badge = null) {
+    document.body.classList.remove("exercise-active");
+    this.give(3, 10, 1);
+    if (badge) this.addBadge(badge);
+    this.root().innerHTML = `
+      <div class="card" style="text-align:center">
+        ${SVGArt.character(table, 84)}
+        <h2>🎉 ${msg}</h2>
+        ${this.rewardBox(3, 10, 1)}
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-forest" onclick="App.navigate('${back}',{table:${table}})">⬅️ Altri giochi</button>
+          <button class="btn btn-blue" onclick="App.navigate('map')">🗺️ Mappa</button>
+          <button class="btn" onclick="App.navigate('home')">🏠 Home</button>
+        </div>
+      </div>`;
+  },
+
+  /* --- Esplora e impara --- */
+  renderExplore(table, mult = 3, rotated = false, vis = "mushrooms") {
+    const t = TERRITORIES.find(x => x.id === table);
+    const rows = rotated ? mult : table, cols = rotated ? table : mult;
+    const visHtml = vis === "mushrooms" ? SVGArt.mushroomGroups(rows, cols) : vis === "array" ? SVGArt.array(rows, cols) : SVGArt.numberLine(cols, rows);
+    this.root().innerHTML = `
+      <div class="exercise-shell">
+        <div class="exercise-topbar"><strong>🔍 Esplora: ${t.name} (×${table})</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm btn-yellow" onclick="App.openMagicBook(${table})">📖 Libro magico</button><button class="btn btn-sm" onclick="App.navigate('map')">Esci</button></div></div>
+        <div class="card-soft" style="display:flex;align-items:center;gap:10px;margin-bottom:12px">${SVGArt.character(table, 54)}<div><strong>Trucco di ${t.guide}:</strong> ${t.strategy} <button class="btn btn-sm" onclick="${this.sp(t.strategy)}">🔊</button></div></div>
+        <div style="text-align:center;margin-bottom:12px"><div style="margin-bottom:8px">Scegli un numero da moltiplicare:</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">${[1,2,3,4,5,6,7,8,9,10].map(n => `<button class="btn btn-sm ${n === mult ? "btn-forest" : ""}" onclick="App.renderExplore(${table},${n},false,'${vis}')">${table} × ${n}</button>`).join("")}</div></div>
+        <div class="question-box">
+          <div class="math-big">${rows} × ${cols} = ${rows * cols}</div>
+          <div style="color:var(--text-muted);margin-bottom:10px">Addizione ripetuta: <strong>${Array(rows).fill(cols).join(" + ")} = ${rows * cols}</strong></div>
+          <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px">
+            <button class="btn btn-sm ${vis === "mushrooms" ? "btn-blue" : ""}" onclick="App.renderExplore(${table},${mult},${rotated},'mushrooms')">🍄 Gruppi di funghetti</button>
+            <button class="btn btn-sm ${vis === "array" ? "btn-blue" : ""}" onclick="App.renderExplore(${table},${mult},${rotated},'array')">🔵 Schieramento</button>
+            <button class="btn btn-sm ${vis === "line" ? "btn-blue" : ""}" onclick="App.renderExplore(${table},${mult},${rotated},'line')">📏 Linea dei numeri</button>
+          </div>
+          <div class="visual-aid-box">${visHtml}</div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+            <button class="btn btn-lilac btn-sm" onclick="App.renderExplore(${table},${mult},${!rotated},'${vis}')">🔄 Ruota (${cols} × ${rows})</button>
+            <button class="btn btn-forest btn-sm" onclick="App.navigate('play',{mode:'scegli',table:${table}})">🍄 Ora raccogliamo i funghetti!</button>
+          </div>
+        </div>
+      </div>`;
+  },
+
+  /* --- Memory --- */
+  renderMemory(table) {
+    const pairs = shuffle([2,3,4,5,6,7,8,9]).slice(0, 6), cards = [];
+    pairs.forEach(b => { cards.push({ label:`${table} × ${b}`, val:table * b, kind:"op" }); cards.push({ label:`${table * b}`, val:table * b, kind:"res" }); });
+    this.mem = { table, cards: shuffle(cards).map(c => ({ ...c, flipped:false, matched:false })), open:[], locked:false, matches:0 };
+    this.drawMemory();
+  },
+  drawMemory() {
+    const st = this.mem;
+    this.root().innerHTML = `<div class="exercise-shell">${this.exTop(`🃏 Il memory del bosco (× ${st.table})`, null, st.table, `App.navigate('train',{table:${st.table}})`)}
+      <p style="text-align:center;color:var(--text-muted)">Abbina ogni moltiplicazione al suo risultato!</p>
+      <div class="memory-grid">${st.cards.map((c, i) => `<button class="mem-card ${c.flipped ? "flipped" : ""} ${c.matched ? "matched" : ""}" onclick="App.flipMemory(${i})">${c.flipped || c.matched ? c.label : "🍄"}</button>`).join("")}</div></div>`;
+  },
+  flipMemory(i) {
+    const st = this.mem; if (st.locked) return;
+    const c = st.cards[i]; if (c.flipped || c.matched) return;
+    c.flipped = true; st.open.push(i); this.drawMemory();
+    if (st.open.length === 2) {
+      st.locked = true;
+      const [c1, c2] = st.open.map(k => st.cards[k]);
+      if (c1.val === c2.val && c1.kind !== c2.kind) {
+        AudioEngine.success(); c1.matched = c2.matched = true; st.matches++; st.open = []; st.locked = false; this.drawMemory();
+        if (st.matches === st.cards.length / 2) this.finishSpecial(st.table, "Bravissimo! Hai completato il memory del bosco!");
+      } else {
+        AudioEngine.gentle();
+        setTimeout(() => { c1.flipped = c2.flipped = false; st.open = []; st.locked = false; this.drawMemory(); }, 1000);
+      }
+    }
+  },
+
+  /* --- Ponte magico --- */
+  renderBridge(table) {
+    const chosen = shuffle([1,2,3,4,5,6,7,8,9,10].map(n => n * table)).slice(0, 5), dis = [];
+    if (table === 1) { while (dis.length < 5) dis.push(0); }
+    while (table > 1 && dis.length < 5) { const r = rnd(1, table * 10); if (r % table !== 0 && !dis.includes(r)) dis.push(r); }
+    const stones = shuffle(table === 1 ? chosen : [...chosen, ...dis]).map(v => ({ v, st:"" }));
+    this.bridge = { table, stones, needed:chosen.length, found:0 };
+    this.drawBridge();
+  },
+  drawBridge() {
+    const st = this.bridge;
+    this.root().innerHTML = `<div class="exercise-shell">${this.exTop(`🌉 Il ponte magico (× ${st.table})`, null, st.table, `App.navigate('train',{table:${st.table}})`)}
+      <p style="text-align:center">Attraversa il ruscello toccando tutte le <strong>${st.needed}</strong> pietre che appartengono alla tabellina del <strong>${st.table}</strong>! (${st.found}/${st.needed})</p>
+      <div class="bridge-grid">${st.stones.map((s, i) => `<button class="stone-btn ${s.st}" onclick="App.tapStone(${i})">${s.v}</button>`).join("")}</div></div>`;
+  },
+  tapStone(i) {
+    const st = this.bridge, s = st.stones[i];
+    if (s.st === "ok") return;
+    if (s.v % st.table === 0) {
+      s.st = "ok"; st.found++; AudioEngine.success(); this.drawBridge();
+      if (st.found >= st.needed) this.finishSpecial(st.table, "Evviva! Hai attraversato il ponte magico!");
+    } else { s.st = "no"; AudioEngine.gentle(); this.toast(`Il numero ${s.v} non è nella tabellina del ${st.table}. Riprova!`); this.drawBridge(); }
+  },
+
+  /* --- Sentiero dei numeri --- */
+  renderRebuild(table) {
+    const seq = [1,2,3,4,5,6,7,8,9,10].map(n => n * table);
+    this.reb = { table, seq, pool:shuffle(seq), placed:[] };
+    this.drawRebuild();
+  },
+  drawRebuild() {
+    const st = this.reb;
+    this.root().innerHTML = `<div class="exercise-shell">${this.exTop(`🐾 Sentiero dei numeri (× ${st.table})`, null, st.table, `App.navigate('train',{table:${st.table}})`)}
+      <p style="text-align:center">Tocca i numeri della tabellina del ${st.table} in ordine, dal più piccolo al più grande!</p>
+      <div class="card-soft" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:64px;align-items:center;margin-bottom:14px">${st.placed.length ? st.placed.map(n => `<span class="stat-badge" style="background:var(--forest);color:#fff;font-size:1.2em">${n}</span>`).join("") : "<span style='color:var(--text-muted)'>I numeri del sentiero appariranno qui…</span>"}</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${st.pool.map((n, i) => `<button class="btn btn-blue" style="font-size:1.3em;min-width:68px" onclick="App.pickRebuild(${i})">${n}</button>`).join("")}</div></div>`;
+  },
+  pickRebuild(i) {
+    const st = this.reb, v = st.pool[i], exp = st.seq[st.placed.length];
+    if (v === exp) {
+      AudioEngine.success(); st.placed.push(v); st.pool.splice(i, 1); this.drawRebuild();
+      if (!st.pool.length) this.finishSpecial(st.table, "Ottimo lavoro! Sentiero completato!");
+    } else { AudioEngine.gentle(); this.toast(`Quasi! Dopo ${st.placed[st.placed.length - 1] || 0} aggiungi ${st.table}.`); }
+  },
+
+  /* --- NUOVO: Carte magiche (flashcard) --- */
+  startCards(table) {
+    this.cards = { table, list:shuffle([1,2,3,4,5,6,7,8,9,10]), i:0, flipped:false, known:0, review:[] };
+    this.drawCard();
+  },
+  drawCard() {
+    const st = this.cards;
+    if (st.i >= st.list.length) {
+      const rev = st.review.length ? `<p>Da ripassare: <strong>${st.review.map(b => `${st.table} × ${b}`).join(", ")}</strong>. Le ritroverai nel ripasso dei tuoi errori!</p>` : "";
+      return this.finishSpecialMemo(st.table, `Hai girato tutte le carte! Ne sapevi ${st.known} su 10.`, rev);
+    }
+    const b = st.list[st.i], a = st.table, pct = Math.round(st.i / st.list.length * 100);
+    this.root().innerHTML = `<div class="exercise-shell">${this.exTop(`🎴 Le carte magiche (× ${a}) • ${st.i + 1} di 10`, pct, a, `App.navigate('pick',{mode:'carte'})`)}
+      <p style="text-align:center;color:var(--text-muted);margin-top:0">Pensa al risultato, poi gira la carta e controlla. Sii sincero con te stesso!</p>
+      ${!st.flipped ? `
+        <button class="flash-card" onclick="App.flipCard()"><div class="math-big">${a} × ${b}</div><div style="font-weight:700;color:var(--lilac-dark)">👆 Tocca per girare la carta</div></button>
+        <div style="text-align:center"><button class="btn btn-sm" onclick="${this.sp(`${a} per ${b}`)}">🔊 Leggi</button></div>` : `
+        <div class="flash-card back"><div class="math-big">${a} × ${b} = ${a * b}</div><div class="visual-aid-box" style="margin:6px 0 0">${SVGArt.array(a, b, false, 16)}</div></div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-forest" onclick="App.rateCard(true)">✅ La sapevo!</button>
+          <button class="btn btn-yellow" onclick="App.rateCard(false)">🔁 Devo ripassarla</button>
+        </div>`}
+    </div>`;
+    if (st.flipped) AudioEngine.speak(`${a} per ${b} uguale ${a * b}`);
+  },
+  flipCard() { this.cards.flipped = true; AudioEngine.beep(587, .08); this.drawCard(); },
+  rateCard(known) {
+    const st = this.cards, b = st.list[st.i];
+    MathEngine.recordAttempt(st.table, b, known, false);
+    if (known) { st.known++; AudioEngine.success(); } else st.review.push(b);
+    st.i++; st.flipped = false; this.drawCard();
+  },
+  finishSpecialMemo(table, msg, extra = "") {
+    this.finishSpecial(table, msg, "train", "memo");
+    if (extra) { const h = this.root().querySelector("h2"); if (h) h.insertAdjacentHTML("afterend", extra); }
+  },
+
+  /* --- NUOVO: Completa la tabellina --- */
+  startComplete(table) {
+    const blanks = shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0, 5).sort((x, y) => x - y);
+    this.comp = { table, blanks, cur:0, done:[], errors:0, tries:0 };
+    this.drawComplete();
+  },
+  drawComplete(msg = "") {
+    const st = this.comp, a = st.table;
+    if (st.cur >= st.blanks.length) return this.finishSpecialMemo(a, `Hai completato la tabellina del ${a}!`);
+    const curB = st.blanks[st.cur];
+    this.root().innerHTML = `<div class="exercise-shell">${this.exTop(`✏️ Completa la tabellina del ${a}`, Math.round(st.cur / st.blanks.length * 100), a, `App.navigate('pick',{mode:'completa'})`)}
+      <div class="table-list">${[1,2,3,4,5,6,7,8,9,10].map(b => {
+        const blank = st.blanks.includes(b), filled = st.done.includes(b), cur = b === curB;
+        return `<div class="table-line ${cur ? "current" : ""} ${filled ? "ok" : ""}"><span>${a} × ${b} =</span>${blank && !filled ? `<span class="blank">${cur ? "?" : "…"}</span>` : `<strong>${a * b}</strong>`}</div>`;
+      }).join("")}</div>
+      <p style="text-align:center;font-weight:800;font-size:1.2em;margin:0 0 10px">Quanto fa ${a} × ${curB}?</p>
+      ${this.keypadHTML()}
+      <div id="exercise-feedback">${msg}</div></div>`;
+    this.kpVal = ""; this.kp = v => this.submitComplete(v);
+  },
+  submitComplete(v) {
+    const st = this.comp, a = st.table, b = st.blanks[st.cur];
+    if (v === a * b) {
+      AudioEngine.success();
+      MathEngine.recordAttempt(a, b, st.tries === 0, false);
+      st.done.push(b); st.cur++; st.tries = 0;
+      this.drawComplete();
+    } else {
+      AudioEngine.gentle(); st.tries++; st.errors++;
+      const hint = b > 1 ? `Guarda la riga sopra: ${a} × ${b - 1} = ${a * (b - 1)}. Aggiungi ancora ${a}: ${a * (b - 1)} + ${a} = ?` : `${a} × 1 è il numero stesso!`;
+      this.drawComplete(`<div class="feedback-panel guide"><strong>💛 Quasi!</strong> ${hint}</div>`);
+      AudioEngine.speak(`Quasi! ${hint.replace("?", "")}`);
+    }
+  },
+
+  /* --- NUOVO: Ascolta e ripeti --- */
+  startSing(table) { this.sing = { table, i:0, hide:false, revealed:[] }; this.drawSing(); },
+  drawSing() {
+    const st = this.sing, a = st.table;
+    this.root().innerHTML = `<div class="exercise-shell">${this.exTop(`🎵 Ascolta e ripeti la tabellina del ${a}`, Math.round(st.i / 10 * 100), a, `App.navigate('pick',{mode:'canta'})`)}
+      <p style="text-align:center;color:var(--text-muted);margin-top:0">Premi «Ascolta», poi ripeti ad alta voce. Quando ti senti pronto, nascondi i risultati e prova a dirli da solo!</p>
+      <div class="table-list">${[1,2,3,4,5,6,7,8,9,10].map(b => {
+        const hidden = st.hide && !st.revealed.includes(b);
+        return `<div class="table-line ${b === st.i + 1 ? "current" : ""}"><span>${a} × ${b} =</span>${hidden ? `<button class="btn btn-sm" onclick="App.revealSing(${b})">👀 ?</button>` : `<strong>${a * b}</strong>`}</div>`;
+      }).join("")}</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        ${st.i < 10 ? `<button class="btn btn-forest" onclick="App.singNext()">🔊 Ascolta: ${a} × ${st.i + 1}</button>` : ""}
+        <button class="btn btn-yellow" onclick="${this.sp([1,2,3,4,5,6,7,8,9,10].map(b => `${a} per ${b}, ${a * b}`).join(". "))}">🎵 Ascolta tutta</button>
+        <button class="btn btn-lilac" onclick="App.toggleSingHide()">${st.hide ? "👁️ Mostra i risultati" : "🙈 Nascondi i risultati"}</button>
+        <button class="btn btn-blue" onclick="App.finishSpecialMemo(${a}, 'Che bella voce! Hai ripassato la tabellina del ${a}!')">✅ Ho finito</button>
+      </div></div>`;
+  },
+  singNext() { const st = this.sing, b = st.i + 1; AudioEngine.speak(`${st.table} per ${b}, ${st.table * b}`, true); st.i++; this.drawSing(); },
+  toggleSingHide() { this.sing.hide = !this.sing.hide; this.sing.revealed = []; this.drawSing(); },
+  revealSing(b) { this.sing.revealed.push(b); AudioEngine.speak(`${this.sing.table * b}`, true); this.drawSing(); },
+
+  /* ==================== ASSOCIAZIONE E NUMERI (MOTORE UNICO A SCELTA) ==================== */
+  numTrial(id, avoid) {
+    const s = Store.state.settings, max = s.numMax;
+    let target; do { target = rnd(1, max); } while (target === avoid && max > 1);
+    const nums = distinctNums(target, s.choices, max), emo = pick(COUNT_EMOJI);
+    const obj = (n, sz) => SVGArt.objects(n, emo, sz);
+    const plural = n => n === 1 ? "oggetto" : "oggetti";
+    switch (id) {
+      case "conta":
+        return { instr:"Quanti sono? Conta e tocca il numero.", prompt:obj(target, 40), options:nums.map(n => ({ val:n, html:SVGArt.numBig(n) })), answer:target };
+      case "quantita":
+        return { instr:`Trova il gruppo con ${target} ${plural(target)}.`, prompt:`${SVGArt.numBig(target, "4em")}<div class="num-word" style="font-size:1.2em">${NUM_WORDS[target]}</div>`, options:nums.map(n => ({ val:n, html:obj(n, 24) })), answer:target };
+      case "dado":
+        return Math.random() < 0.5
+          ? { instr:"Quanti pallini ci sono? Tocca il numero.", prompt:SVGArt.dots(target, 110), options:nums.map(n => ({ val:n, html:SVGArt.numBig(n) })), answer:target }
+          : { instr:`Trova i pallini del numero ${target}.`, prompt:SVGArt.numBig(target, "4em"), options:nums.map(n => ({ val:n, html:SVGArt.dots(n, 72) })), answer:target };
+      case "uguali":
+        return { instr:"Trova il gruppo con lo stesso numero di elementi.", prompt:SVGArt.dots(target, 100), options:nums.map(n => ({ val:n, html:obj(n, 24) })), answer:target };
+      case "parola":
+        return Math.random() < 0.5
+          ? { instr:`Trova il nome del numero ${target}.`, prompt:SVGArt.numBig(target, "4em"), options:nums.map(n => ({ val:n, html:`<span class="num-word">${NUM_WORDS[n]}</span>` })), answer:target }
+          : { instr:`Trova il numero ${NUM_WORDS[target]}.`, prompt:`<span class="num-word" style="font-size:2.2em">${NUM_WORDS[target]}</span>`, options:nums.map(n => ({ val:n, html:SVGArt.numBig(n) })), answer:target };
+      case "dipiu": {
+        const k = Math.max(2, Math.min(s.choices, 3)), set = new Set();
+        while (set.size < Math.min(k, max)) set.add(rnd(1, max));
+        const arr = shuffle([...set]), big = Math.max(...arr);
+        return { instr:"Dove ce ne sono di più? Tocca il gruppo più numeroso.", prompt:`<div style="font-size:2.6em">⚖️</div>`, options:arr.map(n => ({ val:n, html:obj(n, 24) })), answer:big };
+      }
+    }
+  },
+
+  startAssoc(kind, id, params = {}) {
+    const p = Store.state, s = p.settings, count = params.count || s.sessionLength || 6;
+    let act, trials = [];
+    if (kind === "visual") {
+      act = VISUAL_ACTIVITIES.find(x => x.id === id) || VISUAL_ACTIVITIES[0];
+      const pool = VISUAL_MATCHING_CATALOG[act.id], k = Math.min(s.choices, pool.length);
+      let bag = [], lastPos = -1;
+      for (let i = 0; i < count; i++) {
+        if (!bag.length) bag = shuffle(pool);
+        const target = bag.pop();
+        const dis = shuffle(pool.filter(x => x !== target)).slice(0, k - 1);
+        let pos = rnd(0, k - 1); if (pos === lastPos && k > 1) pos = (pos + 1) % k; lastPos = pos;
+        const opts = [...dis]; opts.splice(pos, 0, target);
+        trials.push({ instr:"Trova quello uguale", label:"Modello", prompt:SVGArt.matchingStimulus(act.id, target, 114), options:opts.map(o => ({ val:o, html:SVGArt.matchingStimulus(act.id, o, 90) })), answer:target });
+      }
+    } else {
+      act = NUMBER_ACTIVITIES.find(x => x.id === id) || NUMBER_ACTIVITIES[1];
+      let prev = null;
+      for (let i = 0; i < count; i++) { const t = this.numTrial(act.id, prev); prev = t.answer; trials.push(t); }
+    }
+    this.setLast("assoc", { kind, id:act.id }, act.name);
+    this.assoc = { kind, act, trials, index:0, first:0, corrected:0, wrong:0, answered:false, missed:false };
+    this.renderAssoc();
+  },
+
+  renderAssoc() {
+    const as = this.assoc;
+    if (as.index >= as.trials.length) return this.renderAssocSummary();
+    const t = as.trials[as.index], act = as.act, s = Store.state.settings;
+    as.answered = false; as.missed = false;
+    const k = t.options.length, cls = k === 3 ? "cols-3" : "";
+    const back = as.kind === "visual" ? "sec-assoc" : "sec-num";
+    this.root().innerHTML = `
+      <div class="exercise-shell">
+        <div class="exercise-topbar">
+          <div style="font-weight:800">${act.name} • ${as.index + 1} di ${as.trials.length}</div>
+          <div class="progress-wrap"><div class="progress-fill" style="width:${Math.round(as.index / as.trials.length * 100)}%"></div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-sm" onclick="${this.sp(t.instr)}">🔊 Ascolta</button>
+            <button class="btn btn-sm btn-forest" onclick="App.navigate('home',{anchor:'${back}'})">⬅️ Le attività</button>
+          </div>
+        </div>
+        <div class="question-box" style="padding:18px 12px">
+          <div style="font-weight:800;font-size:1.15em;color:var(--forest-dark);margin-bottom:12px">${t.instr}</div>
+          <div class="mts-model-stage">${t.label ? `<div class="mts-model-label">${t.label}</div>` : ""}${t.prompt}</div>
+          <div class="mts-options-grid ${cls}">
+            ${t.options.map((o, i) => `<button type="button" class="mts-option-btn ${s.errorless && o.val === t.answer ? "opt-hint" : ""}" id="ao-${i}" onclick="App.submitAssoc(${i})" aria-label="Scelta ${i + 1}">${o.html}</button>`).join("")}
+          </div>
+        </div>
+        <div id="assoc-feedback"></div>
+      </div>`;
+    AudioEngine.speak(t.instr);
+  },
+
+  submitAssoc(i) {
+    const as = this.assoc; if (!as || as.answered) return;
+    const t = as.trials[as.index], o = t.options[i], btn = document.getElementById(`ao-${i}`), fb = document.getElementById("assoc-feedback");
+    if (o.val === t.answer) {
+      as.answered = true; AudioEngine.success();
+      btn.classList.remove("opt-hint"); btn.classList.add("mts-correct");
+      document.querySelectorAll(".mts-option-btn").forEach(b => { b.disabled = true; if (b !== btn) b.classList.remove("opt-hint"); });
+      if (as.missed) as.corrected++; else as.first++;
+      const msg = as.missed ? "Bravissimo! Hai osservato con attenzione e hai trovato la risposta giusta! 🌟" : pick(["Ottimo lavoro! Risposta giusta!", "Perfetto! Che occhio attento!", "Bravissimo! Il bosco festeggia con te!", "Esatto! Continua così!"]);
+      fb.innerHTML = `<div class="feedback-panel" style="text-align:center"><div style="font-weight:800;font-size:1.1em;margin-bottom:6px">✅ ${msg}</div><button class="btn btn-forest" style="margin-top:8px;font-size:1.1em" onclick="App.nextAssoc()">Avanti ➡️</button></div>`;
+      AudioEngine.speak(msg);
+    } else {
+      AudioEngine.gentle(); as.wrong++; as.missed = true;
+      btn.classList.add("mts-wrong"); btn.disabled = true;
+      const ci = t.options.findIndex(x => x.val === t.answer);
+      const cb = document.getElementById(`ao-${ci}`); if (cb) cb.classList.add("opt-hint");
+      const enc = as.kind === "visual" ? "Coraggio, osserva bene il modello e tocca quello uguale! Ti ho illuminato un aiuto." : "Coraggio, conta con calma e riprova! Ti ho illuminato un aiuto.";
+      fb.innerHTML = `<div class="feedback-panel guide" style="text-align:center"><strong>💛 ${enc}</strong></div>`;
+      AudioEngine.speak(enc);
+    }
+  },
+  nextAssoc() { this.assoc.index++; this.renderAssoc(); },
+
+  markAct(key, first, total) {
+    const p = Store.state;
+    const a = p.acts[key] || { sessions:0, correct:0, total:0, done:false };
+    a.sessions++; a.correct += first; a.total += total;
+    if (first >= Math.ceil(total * 0.6)) a.done = true;
+    p.acts[key] = a; Store.save();
+  },
+
+  renderAssocSummary() {
+    document.body.classList.remove("exercise-active");
+    const as = this.assoc, act = as.act, n = as.trials.length;
+    const key = (as.kind === "visual" ? "v_" : "n_") + act.id;
+    this.markAct(key, as.first, n);
+    this.addBadge(as.kind === "visual" ? "observer" : "counter");
+    const stars = Math.max(2, as.first), coins = stars * 3 + as.corrected * 2, seeds = as.corrected > 0 || as.first >= 4 ? 2 : 1;
+    this.give(stars, coins, seeds);
+    this.summaryCard(`«${act.name}»`, `Hai trovato <strong>${as.first}</strong> risposte al primo colpo${as.corrected ? ` e <strong>${as.corrected}</strong> con attenzione e pazienza` : ""}!`, stars, coins, seeds,
+      `App.navigate('assoc',{kind:'${as.kind}',id:'${act.id}'})`, as.kind === "visual" ? "sec-assoc" : "sec-num");
+  },
+
+  summaryCard(name, text, stars, coins, seeds, again, anchor) {
+    this.root().innerHTML = `
+      <div class="card" style="text-align:center">
+        ${SVGArt.avatar(Store.state.avatar, 84)}
+        <h2>🎉 Complimenti! Hai completato ${name}!</h2>
+        <p>${text}</p>
+        ${this.rewardBox(stars, coins, seeds)}
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+          <button class="btn btn-forest" onclick="${again}">🔄 Gioca ancora</button>
+          <button class="btn btn-blue" onclick="App.navigate('home',{anchor:'${anchor}'})">🎮 Altre attività</button>
+          <button class="btn btn-pink" onclick="App.navigate('collection')">🌱 Il tuo giardino</button>
+        </div>
+      </div>`;
+    AudioEngine.speak("Complimenti! Attività completata!");
+  },
+
+  /* -------------------- NUOVE ATTIVITÀ NUMERICHE INTERATTIVE -------------------- */
+  startNumSpecial(id) {
+    const act = NUMBER_ACTIVITIES.find(x => x.id === id);
+    this.setLast("num", { id }, act.name);
+    const max = Store.state.settings.numMax;
+    if (id === "conto") { this.cnt = { act, rounds:0, total:3 }; this.newCount(); }
+    else if (id === "costruisci") { this.bld = { act, round:0, total:5, first:0, corrected:0, missed:false, prev:null }; this.newBuild(); }
+    else if (id === "treno") { this.trn = { act, seq:Array.from({ length:max }, (_, i) => i + 1), pool:null, placed:[], errors:0, hint:false }; this.trn.pool = shuffle(this.trn.seq); this.drawTrain(); }
+  },
+
+  /* Conto con te: si tocca ogni oggetto e la voce conta insieme al bambino */
+  newCount() {
+    const st = this.cnt, max = Store.state.settings.numMax;
+    let n; do { n = rnd(Math.min(3, max), max); } while (n === st.n && max > 3);
+    st.n = n; st.emo = pick(COUNT_EMOJI); st.tapped = [];
+    this.drawCount();
+  },
+  drawCount() {
+    const st = this.cnt, done = st.tapped.length === st.n;
+    this.root().innerHTML = `<div class="exercise-shell">
+      <div class="exercise-topbar"><div style="font-weight:800">👆 Conto con te • ${st.rounds + 1} di ${st.total}</div><div class="progress-wrap"><div class="progress-fill" style="width:${Math.round(st.rounds / st.total * 100)}%"></div></div><button class="btn btn-sm btn-forest" onclick="App.navigate('home',{anchor:'sec-num'})">⬅️ Le attività</button></div>
+      <div class="question-box">
+        <div style="font-weight:800;font-size:1.15em;color:var(--forest-dark);margin-bottom:14px">${done ? "Bravissimo! Hai contato tutto!" : "Tocca gli oggetti uno alla volta e conta con me!"}</div>
+        <div class="count-area">${Array.from({ length:st.n }, (_, i) => { const k = st.tapped.indexOf(i); return `<button class="count-btn ${k >= 0 ? "done" : ""}" onclick="App.tapCount(${i})" aria-label="Oggetto ${i + 1}">${st.emo}${k >= 0 ? `<span class="n">${k + 1}</span>` : ""}</button>`; }).join("")}</div>
+        <div style="margin-top:20px;min-height:110px">${done ? `${SVGArt.numBig(st.n, "4em")}<div class="num-word">sono ${NUM_WORDS[st.n]}!</div>` : st.tapped.length ? `<span class="num-big" style="color:var(--forest)">${st.tapped.length}</span>` : ""}</div>
+      </div>
+      ${done ? `<div style="text-align:center"><button class="btn btn-forest" style="font-size:1.15em" onclick="App.nextCount()">Avanti ➡️</button></div>` : `<div style="text-align:center"><button class="btn btn-sm" onclick="App.cnt.tapped=[]; App.drawCount()">↺ Ricomincia a contare</button></div>`}
+    </div>`;
+  },
+  tapCount(i) {
+    const st = this.cnt; if (st.tapped.includes(i)) return;
+    st.tapped.push(i);
+    const k = st.tapped.length;
+    if (k === st.n) { AudioEngine.success(); AudioEngine.speak(`${NUM_WORDS[k]}! Sono ${NUM_WORDS[k]}!`, true); }
+    else { AudioEngine.beep(440 + k * 30, .1); AudioEngine.speak(NUM_WORDS[k], true); }
+    this.drawCount();
+  },
+  nextCount() {
+    const st = this.cnt; st.rounds++;
+    if (st.rounds >= st.total) {
+      document.body.classList.remove("exercise-active");
+      this.markAct("n_conto", st.total, st.total); this.addBadge("counter"); this.give(3, 10, 1);
+      return this.summaryCard("«Conto con te»", "Hai contato tutti gli oggetti con attenzione!", 3, 10, 1, "App.navigate('num',{id:'conto'})", "sec-num");
+    }
+    this.newCount();
+  },
+
+  /* Riempi il cestino: costruire la quantità indicata dal numero */
+  newBuild() {
+    const st = this.bld, max = Store.state.settings.numMax;
+    let n; do { n = rnd(1, max); } while (n === st.prev && max > 1);
+    st.prev = n; st.target = n; st.count = 0; st.emo = pick(COUNT_EMOJI); st.missed = false;
+    this.drawBuild();
+  },
+  drawBuild(msg = "") {
+    const st = this.bld;
+    this.root().innerHTML = `<div class="exercise-shell">
+      <div class="exercise-topbar"><div style="font-weight:800">➕ Riempi il cestino • ${st.round + 1} di ${st.total}</div><div class="progress-wrap"><div class="progress-fill" style="width:${Math.round(st.round / st.total * 100)}%"></div></div><div style="display:flex;gap:8px"><button class="btn btn-sm" onclick="${this.sp(`Metti nel cestino ${st.target} ${st.target === 1 ? "oggetto" : "oggetti"}`)}">🔊 Ascolta</button><button class="btn btn-sm btn-forest" onclick="App.navigate('home',{anchor:'sec-num'})">⬅️ Le attività</button></div></div>
+      <div class="question-box">
+        <div style="font-weight:800;font-size:1.15em;color:var(--forest-dark)">Metti nel cestino tanti oggetti quanti dice il numero</div>
+        <div style="margin:10px 0">${SVGArt.numBig(st.target, "4em")}<div class="num-word" style="font-size:1.2em">${NUM_WORDS[st.target]}</div></div>
+        <div class="basket">${st.count ? SVGArt.objects(st.count, st.emo, 38) : `<span style="color:var(--text-muted)">🧺 Il cestino è vuoto</span>`}</div>
+        <div style="font-weight:800;color:var(--text-muted);margin-bottom:10px">Nel cestino: ${st.count}</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-blue" style="font-size:1.2em;min-width:150px" onclick="App.buildAdd(1)">➕ Aggiungi ${st.emo}</button>
+          <button class="btn" style="font-size:1.2em" onclick="App.buildAdd(-1)">➖ Togli</button>
+          <button class="btn btn-forest" style="font-size:1.2em" onclick="App.buildCheck()">✅ Ho finito</button>
+        </div>
+      </div>
+      <div id="assoc-feedback">${msg}</div>
+    </div>`;
+  },
+  buildAdd(d) {
+    const st = this.bld; st.count = Math.max(0, Math.min(10, st.count + d));
+    if (d > 0) { AudioEngine.beep(440 + st.count * 30, .08); AudioEngine.speak(NUM_WORDS[st.count], true); }
+    this.drawBuild();
+  },
+  buildCheck() {
+    const st = this.bld;
+    if (st.count === st.target) {
+      AudioEngine.success();
+      if (st.missed) st.corrected++; else st.first++;
+      st.round++;
+      if (st.round >= st.total) {
+        document.body.classList.remove("exercise-active");
+        this.markAct("n_costruisci", st.first, st.total); this.addBadge("counter");
+        const stars = Math.max(2, st.first), coins = stars * 3 + st.corrected * 2, seeds = st.first >= 3 ? 2 : 1;
+        this.give(stars, coins, seeds);
+        return this.summaryCard("«Riempi il cestino»", `Hai riempito <strong>${st.first}</strong> cestini al primo colpo${st.corrected ? ` e <strong>${st.corrected}</strong> riprovando con pazienza` : ""}!`, stars, coins, seeds, "App.navigate('num',{id:'costruisci'})", "sec-num");
+      }
+      this.toast("Perfetto! Il cestino è giusto! 🧺");
+      AudioEngine.speak(`Perfetto! Sono proprio ${NUM_WORDS[st.target]}!`, true);
+      this.newBuild();
+    } else {
+      AudioEngine.gentle(); st.missed = true;
+      const diff = st.target - st.count;
+      const tip = diff > 0 ? `Nel cestino ce ne sono ${st.count}. Ne servono ${st.target}: aggiungine ancora ${diff}!` : `Nel cestino ce ne sono ${st.count}. Ne servono ${st.target}: togline ${-diff}!`;
+      this.drawBuild(`<div class="feedback-panel guide" style="text-align:center"><strong>💛 Quasi!</strong> ${tip}</div>`);
+      AudioEngine.speak(`Quasi! ${tip}`, true);
+    }
+  },
+
+  /* Il trenino dei numeri: ordinare i numeri da 1 a 5 o da 1 a 10 */
+  drawTrain() {
+    const st = this.trn, next = st.seq[st.placed.length];
+    this.root().innerHTML = `<div class="exercise-shell">
+      <div class="exercise-topbar"><div style="font-weight:800">🚂 Il trenino dei numeri</div><div class="progress-wrap"><div class="progress-fill" style="width:${Math.round(st.placed.length / st.seq.length * 100)}%"></div></div><div style="display:flex;gap:8px"><button class="btn btn-sm" onclick="${this.sp("Metti i numeri in ordine. Comincia dal numero uno.")}">🔊 Ascolta</button><button class="btn btn-sm btn-forest" onclick="App.navigate('home',{anchor:'sec-num'})">⬅️ Le attività</button></div></div>
+      <div class="question-box">
+        <div style="font-weight:800;font-size:1.15em;color:var(--forest-dark);margin-bottom:12px">Aggancia i vagoni in ordine: comincia dall'1!</div>
+        <div class="wagons"><span style="font-size:3em;line-height:1">🚂</span>${st.placed.map(n => `<span class="wagon">${n}</span>`).join("")}</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          ${st.pool.map((n, i) => `<button class="btn btn-blue ${(st.hint || Store.state.settings.errorless) && n === next ? "opt-hint" : ""}" style="font-size:1.5em;min-width:70px;min-height:64px" onclick="App.pickTrain(${i})">${n}</button>`).join("")}
+        </div>
+      </div>
+    </div>`;
+  },
+  pickTrain(i) {
+    const st = this.trn, v = st.pool[i], exp = st.seq[st.placed.length];
+    if (v === exp) {
+      AudioEngine.success(); AudioEngine.speak(NUM_WORDS[v], true);
+      st.placed.push(v); st.pool.splice(i, 1); st.hint = false;
+      if (!st.pool.length) {
+        document.body.classList.remove("exercise-active");
+        const ok = st.errors <= 1;
+        this.markAct("n_treno", ok ? 1 : 0, 1); this.addBadge("counter"); this.give(3, 10, 1);
+        return this.summaryCard("«Il trenino dei numeri»", `Hai messo in ordine i numeri da 1 a ${st.seq.length}! Ciuf ciuf! 🚂`, 3, 10, 1, "App.navigate('num',{id:'treno'})", "sec-num");
+      }
+      this.drawTrain();
+    } else {
+      AudioEngine.gentle(); st.errors++; st.hint = true;
+      this.toast(`Quasi! Dopo ${st.placed[st.placed.length - 1] || "la locomotiva"} viene il ${exp}.`);
+      this.drawTrain();
+    }
+  },
+
+  /* -------------------- IL LIBRO MAGICO DEL BOSCO -------------------- */
+  openMagicBook(focus = null, inExercise = false) {
+    if (inExercise && this.session) { this.session.usedSupport = true; this.addBadge("book"); }
+    this.book = { tab:"pyth", table:focus || 2, mult:4, modal:true };
+    this.drawBook(document.getElementById("modal-content"));
+    document.getElementById("modal-backdrop").classList.remove("hidden");
+  },
+  renderBookView(root) {
+    this.book = { tab:"pyth", table:2, mult:4, modal:false };
+    root.innerHTML = `${this.pageHead("📖 Il libro magico del bosco")}<div class="card" id="book-host"></div>`;
+    this.drawBook(document.getElementById("book-host"));
+  },
+  bookHost() { return this.book.modal ? document.getElementById("modal-content") : document.getElementById("book-host"); },
+  setBook(k, v) { this.book[k] = v; this.drawBook(this.bookHost()); },
+  drawBook(host) {
+    const st = this.book, tObj = TERRITORIES.find(x => x.id === st.table) || TERRITORIES[1], R = [1,2,3,4,5,6,7,8,9,10];
+    const tabs = [["pyth","🔢 Tavola pitagorica"],["all","📚 Tutte le tabelline"],["single","1️⃣ Una tabellina"],["mushrooms","🍄 Gruppi di funghetti"],["array","🔵 Schieramenti"],["line","📏 Linea dei numeri"],["strategies","💡 Strategie"]];
+    const tSel = `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center"><strong style="font-size:.88em">Tabellina:</strong>${R.map(n => `<button class="btn btn-sm ${st.table === n ? "btn-forest" : ""}" style="padding:4px 10px" onclick="App.setBook('table',${n})">×${n}</button>`).join("")}</div>`;
+    const mSel = `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center"><strong style="font-size:.88em">Per quanto:</strong>${R.map(m => `<button class="btn btn-sm ${st.mult === m ? "btn-blue" : ""}" style="padding:4px 10px" onclick="App.setBook('mult',${m})">${m}</button>`).join("")}</div>`;
+    let body = "";
+    if (st.tab === "pyth") {
+      let rows = `<tr><th>×</th>${R.map(c => `<th>${c}</th>`).join("")}</tr>`;
+      for (const r of R) rows += `<tr><th>${r}</th>${R.map(c => `<td data-r="${r}" data-c="${c}" onclick="App.hlPyth(${r},${c})">${r * c}</td>`).join("")}</tr>`;
+      body = `<p style="font-size:.88em;color:var(--text-muted);margin-top:0">Tocca un numero per illuminare riga e colonna! <strong id="pyth-readout"></strong></p><div style="overflow-x:auto"><table class="pyth-table" id="pyth-tbl">${rows}</table></div>`;
+    } else if (st.tab === "all") {
+      body = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px">${R.map(a => `<div class="card-soft" style="padding:10px;font-size:.85em"><div style="font-weight:800;color:var(--forest-dark);margin-bottom:4px">Tabellina del ${a}</div>${R.map(b => `<div>${a} × ${b} = <strong>${a * b}</strong></div>`).join("")}</div>`).join("")}</div>`;
+    } else if (st.tab === "single") {
+      body = `${tSel}<div class="card-soft"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px"><strong>Tabellina del ${st.table} – ${tObj.name}</strong><button class="btn btn-sm btn-yellow" onclick="${this.sp(R.map(b => `${st.table} per ${b}, ${st.table * b}`).join(". "))}">🔊 Ascolta tutta</button></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">${R.map(b => `<div style="background:#fff;padding:7px 10px;border-radius:10px;border:1px solid var(--border-soft)">${st.table} × ${b} = <strong>${st.table * b}</strong></div>`).join("")}</div></div>`;
+    } else if (st.tab === "mushrooms") {
+      body = `${tSel}${mSel}<div class="card-soft" style="text-align:center"><div style="font-weight:800;font-size:1.15em;margin-bottom:8px">${st.table} gruppi da ${st.mult} funghetti = ${st.table * st.mult}</div>${SVGArt.mushroomGroups(st.table, st.mult)}</div>`;
+    } else if (st.tab === "array") {
+      body = `${tSel}${mSel}<div class="card-soft" style="text-align:center"><div style="font-weight:800;font-size:1.15em;margin-bottom:8px">Schieramento: ${st.table} righe × ${st.mult} colonne = ${st.table * st.mult}</div>${SVGArt.array(st.table, st.mult)}</div>`;
+    } else if (st.tab === "line") {
+      body = `${tSel}${mSel}<div class="card-soft" style="text-align:center"><div style="font-weight:800;font-size:1.1em;margin-bottom:8px">${st.table} salti da ${st.mult} sulla linea dei numeri = ${st.table * st.mult}</div>${SVGArt.numberLine(st.mult, st.table)}</div>`;
+    } else {
+      body = `<div style="display:flex;flex-direction:column;gap:8px">${TERRITORIES.map(t => `<div class="card-soft" style="display:flex;align-items:center;gap:10px">${SVGArt.character(t.id, 46)}<div><strong>×${t.id} (${t.name} – ${t.guide}):</strong><br/><span style="font-size:.9em">${t.strategy}</span></div></div>`).join("")}</div>`;
+    }
+    host.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap"><h3 style="margin:0;color:var(--forest-dark)">📖 Il libro magico del bosco</h3>${st.modal ? `<button class="btn btn-sm btn-forest" onclick="App.closeModal()">Torna all'esercizio ✕</button>` : ""}</div>
+      <div class="tabs">${tabs.map(([id, l]) => `<button class="tab-btn ${st.tab === id ? "active" : ""}" onclick="App.setBook('tab','${id}')">${l}</button>`).join("")}</div>${body}`;
+  },
+  hlPyth(r, c) {
+    const tbl = document.getElementById("pyth-tbl"); if (!tbl) return;
+    tbl.querySelectorAll("td").forEach(td => {
+      const tr = Number(td.dataset.r), tc = Number(td.dataset.c);
+      td.classList.remove("hl-rc", "hl-cell");
+      if (tr === r && tc === c) td.classList.add("hl-cell"); else if (tr === r || tc === c) td.classList.add("hl-rc");
+    });
+    const ro = document.getElementById("pyth-readout"); if (ro) ro.textContent = `👉 ${r} × ${c} = ${r * c}`;
+    AudioEngine.speak(`${r} per ${c}, ${r * c}`);
+  },
+
+  /* -------------------- CASETTA E GIARDINO -------------------- */
+  renderCollection(root) {
+    const p = Store.state;
+    const row = (label, items, cur, key, fn, cls = "btn-forest") => `<div style="margin-bottom:12px"><strong>${label}</strong><div class="set-row" style="margin-top:6px">${items.map(i => { const v = i.hex || i.id; return `<button class="btn btn-sm ${cur === v ? cls : ""}" onclick="App.${fn}('${key}','${v}')">${i.label}</button>`; }).join("")}</div></div>`;
+    root.innerHTML = `
+      ${this.pageHead("🍄 La tua casetta e il tuo giardino")}
+      <div class="card">
+        <h3 style="margin-top:0">🏡 Casetta fungo e giardino (🪙 ${p.coins} • 🌱 ${p.seeds})</h3>
+        <p style="font-size:.88em;color:var(--text-muted);margin-top:0">Pianta i <strong>semi magici</strong>, invita gli <strong>animaletti del bosco</strong> e personalizza la tua casetta! Tocca un punto del giardino per spostare l'ultimo elemento aggiunto.</p>
+        <div class="garden-canvas" onclick="App.moveGarden(event)">
+          <div class="garden-house-anchor">${SVGArt.mushroomHouse(p.house, 118)}</div>
+          ${p.garden.map(it => `<div class="garden-item" style="left:${it.x}%;top:${it.y}%;font-size:2.3em">${it.emoji}</div>`).join("")}
+        </div>
+        ${row("Colore della casetta:", HOUSE_COLORS, p.house.capColor, "capColor", "setHouse")}
+        ${row("Decorazione della casetta:", HOUSE_DECORS, p.house.decor, "decor", "setHouse", "btn-blue")}
+        <div><strong>Pianta semi e invita animaletti:</strong>
+          <div class="set-row" style="margin-top:8px">${GARDEN_ITEMS.map(it => `<button class="btn btn-sm" onclick="App.buyGarden('${it.id}')">${it.emoji} ${it.name} (${it.currency === "seeds" ? "🌱" : "🪙"}${it.cost})</button>`).join("")}</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">🧢 Il tuo personaggio del bosco</h3>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px">${SVGArt.avatar(p.avatar, 90)}<div style="font-size:.9em;color:var(--text-muted)">Scegli i colori e gli accessori magici del tuo folletto!</div></div>
+        ${row("Colore del cappello:", HAT_COLORS, p.avatar.hatColor, "hatColor", "setAvatar")}
+        ${row("Colore del viso:", SKIN_COLORS, p.avatar.skin, "skin", "setAvatar")}
+        ${row("Accessorio magico:", ACCESSORIES, p.avatar.accessory, "accessory", "setAvatar", "btn-blue")}
+        <div><strong>Trecce:</strong> <button class="btn btn-sm ${p.avatar.braids ? "btn-forest" : ""}" onclick="App.setAvatar('braids','${p.avatar.braids ? "" : "1"}')">${p.avatar.braids ? "✓ Con trecce" : "Senza trecce"}</button></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">🏅 La tua collezione di medaglie</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px">
+          ${BADGES.map(b => { const ok = p.badges.includes(b.id); return `<div class="card-soft" style="text-align:center;opacity:${ok ? 1 : .45}"><div style="font-size:2em">${b.icon}</div><div style="font-weight:800;font-size:.92em">${b.name}</div><div style="font-size:.78em;color:var(--text-muted)">${b.desc}</div></div>`; }).join("")}
+        </div>
+      </div>`;
+  },
+  setAvatar(k, v) { Store.state.avatar[k] = k === "braids" ? !!v : v; Store.save(); this.updateTopBar(); this.renderCollection(this.root()); },
+  setHouse(k, v) { Store.state.house[k] = v; Store.save(); this.renderCollection(this.root()); },
+  buyGarden(id) {
+    const p = Store.state, it = GARDEN_ITEMS.find(x => x.id === id); if (!it) return;
+    if (it.currency === "seeds") {
+      if (p.seeds < it.cost) return this.toast(`Ti servono ${it.cost} 🌱 semi magici! Completa un'attività per ottenerli.`);
+      p.seeds -= it.cost; this.addBadge("gardener");
+    } else {
+      if (p.coins < it.cost) return this.toast(`Ti servono ${it.cost} 🪙 monete! Gioca una missione nel bosco.`);
+      p.coins -= it.cost;
+    }
+    p.garden.push({ id:it.id, emoji:it.emoji, x:14 + Math.random() * 72, y:60 + Math.random() * 28 });
+    Store.save(); this.updateTopBar(); AudioEngine.success();
+    this.toast(`Bellissimo! Hai aggiunto ${it.name} al tuo giardino!`);
+    this.renderCollection(this.root());
+  },
+  moveGarden(e) {
+    const p = Store.state; if (!p.garden.length) return;
+    const r = e.currentTarget.getBoundingClientRect(), last = p.garden[p.garden.length - 1];
+    last.x = Math.max(8, Math.min(92, Math.round((e.clientX - r.left) / r.width * 100)));
+    last.y = Math.max(15, Math.min(90, Math.round((e.clientY - r.top) / r.height * 100)));
+    Store.save(); this.renderCollection(this.root());
+  },
+
+  /* -------------------- MESSAGGIO PER MAMMA E PAPÀ -------------------- */
+  renderParents(root) {
+    const plain = PARENT_MESSAGE_HTML.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    root.innerHTML = `
+      ${this.pageHead("👨‍👩‍👧 Messaggio per mamma e papà")}
+      <div class="card">
+        <div class="parent-doc">
+          <div style="text-align:center;margin-bottom:14px">
+            <span class="parent-tag">PER MAMMA E PAPÀ</span>
+            <h2 style="margin:10px 0 4px;color:var(--forest-dark)">Tabellandia – Il Bosco Magico: guida per le famiglie</h2>
+            <div style="font-style:italic;color:var(--red-dark);font-weight:700">${APP_META.author}</div>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+              <button class="btn btn-sm btn-yellow" onclick="${this.sp(plain)}">🔊 Ascolta il messaggio</button>
+              <button class="btn btn-sm" onclick="AudioEngine.stop()">⏹️ Ferma la voce</button>
+            </div>
+          </div>
+          ${PARENT_MESSAGE_HTML}
+        </div>
+      </div>`;
+  },
+
+  /* -------------------- PROGRESSI E DIPLOMA -------------------- */
+  renderProgress(root) {
+    const p = Store.state, facts = Object.values(p.facts), R = [1,2,3,4,5,6,7,8,9,10];
+    const consolidated = facts.filter(f => f.level === 4).length, training = facts.filter(f => f.level >= 2 && f.level < 4).length;
+    const att = facts.reduce((a, f) => a + f.attempts, 0), ok = facts.reduce((a, f) => a + f.correct, 0), sup = facts.reduce((a, f) => a + f.withSupport, 0);
+    let pyth = `<tr><th>×</th>${R.map(c => `<th>${c}</th>`).join("")}</tr>`;
+    for (const r of R) pyth += `<tr><th>${r}</th>${R.map(c => { const f = p.facts[`${r}_${c}`], l = f ? f.level : 0; return `<td class="lvl-${l}" title="${r}×${c}: ${MASTERY[l].text}" style="cursor:default">${r * c}<br/><small>${MASTERY[l].sym}</small></td>`; }).join("")}</tr>`;
+    const actRow = (list, prefix) => list.map(a => { const s = p.acts[prefix + a.id]; return `<div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px"><span style="font-weight:700;font-size:.9em">${a.name}</span><span style="white-space:nowrap;font-size:.85em;font-weight:800;color:${s && s.done ? "var(--forest)" : "var(--text-muted)"}">${s ? (s.done ? "✓ " : "") + `${s.sessions} ${s.sessions === 1 ? "volta" : "volte"}` : "da provare"}</span></div>`; }).join("");
+    root.innerHTML = `
+      ${this.pageHead("🌱 I miei progressi")}
+      <div class="card" style="text-align:center">
+        <div style="font-size:3em">${p.crystals.length >= 7 ? "🌳" : p.crystals.length >= 3 ? "🌿" : "🌱"}</div>
+        <h3 style="margin:6px 0">Il tuo Grande Albero del Bosco sta crescendo!</h3>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0">
+          <span class="stat-badge">💎 Cristalli: ${p.crystals.length}/10</span><span class="stat-badge">⭐ Stelle: ${p.stars}</span>
+          <span class="stat-badge">★ Moltiplicazioni consolidate: ${consolidated}</span><span class="stat-badge">◑ In allenamento: ${training}</span>
+          <span class="stat-badge">✏️ Risposte: ${att} (${att ? Math.round(ok / att * 100) : 0}% corrette)</span><span class="stat-badge">📖 Con il libro magico: ${sup}</span>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:10px 0">${TERRITORIES.map(t => `<div style="text-align:center;width:58px">${SVGArt.crystal(t.color, p.crystals.includes(t.id), 36)}<div style="font-weight:800;font-size:.85em">×${t.id}</div></div>`).join("")}</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+          <button class="btn btn-yellow" onclick="App.openDiploma()">📜 Apri il tuo diploma</button>
+          <button class="btn" onclick="App.copySummary(this)">📋 Copia il riepilogo</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">🔢 La tua tavola pitagorica dei progressi</h3>
+        <p style="font-size:.82em;color:var(--text-muted)">○ Da esplorare · ◔ Sto scoprendo · ◑ Mi sto allenando · ◕ Sto diventando esperto · ★ Ho consolidato (3 o più risposte giuste da solo, nel tempo)</p>
+        <div style="overflow-x:auto"><table class="pyth-table">${pyth}</table></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">🌈 Attività di associazione</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px">${actRow(VISUAL_ACTIVITIES, "v_")}</div>
+        <h3>🔢 Numeri e quantità</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px">${actRow(NUMBER_ACTIVITIES, "n_")}</div>
+        <p style="font-size:.8em;color:var(--text-muted);margin-bottom:0">I progressi restano salvati solo in questo browser, su questo dispositivo. Non viene raccolto nessun dato personale.</p>
+      </div>`;
+  },
+  summaryText() {
+    const p = Store.state, facts = Object.values(p.facts);
+    const weak = Object.entries(p.facts).filter(([, f]) => f.level <= 1 && f.wrong > 0).map(([k]) => k.replace("_", " × ")).slice(0, 12);
+    return [
+      `${APP_META.title} – riepilogo del ${new Date().toLocaleDateString("it-IT")}`,
+      `Cristalli: ${p.crystals.length}/10 (tabelline: ${p.crystals.sort((a, b) => a - b).join(", ") || "nessuna"})`,
+      `Moltiplicazioni consolidate: ${facts.filter(f => f.level === 4).length} • in allenamento: ${facts.filter(f => f.level >= 2 && f.level < 4).length}`,
+      `Da ripassare: ${weak.join(", ") || "nessuna"}`,
+      `Attività di associazione svolte: ${VISUAL_ACTIVITIES.filter(a => p.acts["v_" + a.id]).map(a => a.name).join(", ") || "nessuna"}`,
+      `Attività con i numeri svolte: ${NUMBER_ACTIVITIES.filter(a => p.acts["n_" + a.id]).map(a => a.name).join(", ") || "nessuna"}`
+    ].join("\n");
+  },
+  copySummary(btn) {
+    const txt = this.summaryText();
+    try {
+      navigator.clipboard.writeText(txt).then(() => { btn.textContent = "✅ Copiato!"; }, () => this.toast("Non riesco a copiare: prova da un altro browser."));
+    } catch (e) { this.toast("Non riesco a copiare: prova da un altro browser."); }
+  },
+  openDiploma() {
+    const p = Store.state, date = new Date().toLocaleDateString("it-IT", { day:"2-digit", month:"long", year:"numeric" });
+    const title = p.crystals.length === 10 ? "GRANDE EROE DEL BOSCO MAGICO DI TABELLANDIA" : p.crystals.length >= 5 ? "ESPLORATORE ESPERTO DEI CRISTALLI DEL BOSCO" : "CORAGGIOSO ESPLORATORE DEL VILLAGGIO DEI FUNGHI";
+    const acts = Object.keys(p.acts).length;
+    document.getElementById("modal-content").innerHTML = `
+      <div class="parchment-box" style="text-align:center">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="btn btn-sm" onclick="App.closeModal()">Chiudi ✕</button></div>
+        <div style="font-size:1.3em;font-weight:800;color:var(--forest-dark)">🍄 ${APP_META.title} 🍄</div>
+        <div style="font-size:.86em;font-weight:800;margin:6px 0 12px">${APP_META.author}</div>
+        <h2 style="margin:8px 0;color:var(--red-dark)">🏅 DIPLOMA DI RICONOSCIMENTO</h2>
+        <div style="font-weight:800;color:var(--forest-dark);font-size:.95em;margin-bottom:6px">${title}</div>
+        <p>Conferito con gioia a</p>
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0">
+          ${SVGArt.avatar(p.avatar, 64)}
+          <div style="min-width:200px;border-bottom:2px dashed var(--forest);height:40px"></div>
+          ${SVGArt.mushroomHouse(p.house, 58)}
+        </div>
+        <p>per l'impegno, la costanza e il coraggio dimostrati nei sentieri di Tabellandia, recuperando <strong>${p.crystals.length} cristalli magici su 10</strong>, conquistando <strong>${p.stars} stelle</strong>${acts ? ` e svolgendo <strong>${acts}</strong> attività di associazione e con i numeri` : ""}!</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0">${TERRITORIES.map(t => SVGArt.crystal(t.color, p.crystals.includes(t.id), 28)).join("")}</div>
+        <p style="font-style:italic;color:var(--red-dark);font-weight:700;margin:12px 0 8px">${APP_META.signature}</p>
+        <div style="font-size:.86em;color:var(--text-muted)">Data: ${date} • Firma: Maestra Anna Mastroianni</div>
+      </div>`;
+    document.getElementById("modal-backdrop").classList.remove("hidden");
+  },
+
+  /* -------------------- IMPOSTAZIONI -------------------- */
+  openSettings(confirmReset = false) {
+    const s = Store.state.settings;
+    const chk = (k, label, desc) => `<label class="card-soft" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" style="width:22px;height:22px;margin-top:2px" ${s[k] ? "checked" : ""} onchange="App.setSetting('${k}',this.checked)"><span><strong>${label}</strong><br/><span style="font-size:.85em;color:var(--text-muted)">${desc}</span></span></label>`;
+    const opt = (k, label, list) => `<div class="card-soft"><strong>${label}</strong><div class="set-row" style="margin-top:6px">${list.map(([v, l]) => `<button class="btn btn-sm ${s[k] === v ? "btn-forest" : ""}" onclick="App.setSetting('${k}',${typeof v === "string" ? `'${v}'` : v})">${l}</button>`).join("")}</div></div>`;
+    document.getElementById("modal-content").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">⚙️ Impostazioni e accessibilità</h3><button class="btn btn-sm btn-forest" onclick="App.closeModal()">Chiudi ✕</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        ${chk("tts", "Lettura vocale automatica", "Legge ad alta voce consegne, domande e spiegazioni")}
+        ${chk("errorless", "Aiuto facilitato (apprendimento senza errore)", "Nelle attività di associazione e con i numeri la risposta giusta è illuminata fin dall'inizio")}
+        ${opt("choices", "Quante risposte mostrare nelle attività di associazione e con i numeri:", [[2, "2 scelte"], [3, "3 scelte"], [4, "4 scelte"]])}
+        ${opt("numMax", "Numeri e quantità fino a:", [[5, "5"], [10, "10"]])}
+        ${opt("sessionLength", "Quanti esercizi per attività:", [[4, "Pochi (4)"], [6, "Medi (6)"], [10, "Tanti (10)"]])}
+        ${opt("textSize", "Dimensione del testo:", [["normal", "Normale"], ["lg", "Grande"], ["xl", "Molto grande"]])}
+        ${chk("highReadability", "Alta leggibilità", "Spaziatura tra lettere e righe aumentata")}
+        ${chk("lowStim", "Stimolazione visiva ridotta", "Sfondi più semplici e meno decorazioni")}
+        ${chk("sound", "Suoni delicati", "Brevi suoni per le risposte")}
+        ${chk("anim", "Animazioni leggere", "Piccoli movimenti decorativi")}
+        <div class="card-soft" style="border-color:#E8B4B4">
+          <strong>Ricomincia da capo</strong><br/><span style="font-size:.85em;color:var(--text-muted)">Cancella premi e progressi salvati in questo browser (utile se il dispositivo passa a un altro bambino).</span>
+          <div style="margin-top:8px">${confirmReset ? `<button class="btn btn-sm btn-red" onclick="App.resetAll()">Sì, cancella tutto</button> <button class="btn btn-sm" onclick="App.openSettings()">Annulla</button>` : `<button class="btn btn-sm" onclick="App.openSettings(true)">🔄 Ricomincia da capo</button>`}</div>
+        </div>
+      </div>`;
+    document.getElementById("modal-backdrop").classList.remove("hidden");
+  },
+  setSetting(k, v) { Store.state.settings[k] = v; Store.save(); this.applyAccessibility(); this.openSettings(); },
+  resetAll() { Store.reset(); this.applyAccessibility(); this.updateTopBar(); this.closeModal(); this.navigate("home"); this.toast("Il bosco è pronto per una nuova avventura! 🍄"); },
+  closeModal() { AudioEngine.stop(); document.getElementById("modal-backdrop").classList.add("hidden"); }
+};
+
+window.App = App;
+window.AudioEngine = AudioEngine;
+App.init();
+}
+</script>
+</body>
+</html>
